@@ -25,10 +25,12 @@ env:
   ASTRO_TELEMETRY_DISABLED: '1'
   NODE_VERSION: '24'
 
+# Pinned to Ubuntu 24.04: on ubuntu-latest (26.04) `playwright install --with-deps` can't find the font
+# packages Playwright 1.65 asks for, so the test job fails before any test runs.
 jobs:
   test:
     name: Type-check, build and run browser tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -53,7 +55,7 @@ jobs:
   build:
     name: Build for GitHub Pages
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -78,7 +80,7 @@ jobs:
   deploy:
     name: Deploy
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
