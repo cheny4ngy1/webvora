@@ -34,6 +34,7 @@ const cols = [
       <p>© {year} {company.legalName ?? company.name}. All rights reserved.</p>
       <ul class="flex gap-5">
         <li><a class="hover:text-white" href="/privacy/">Privacy policy</a></li>
+        {company.gaMeasurementId && <li><button type="button" data-consent-open class="hover:text-white">Cookie settings</button></li>}
         <li><a class="hover:text-white" href="/terms/">Terms of service</a></li>
         <li><a class="hover:text-white" href="/sitemap.xml">Sitemap</a></li>
       </ul>

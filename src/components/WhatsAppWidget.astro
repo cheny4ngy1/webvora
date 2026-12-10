@@ -149,6 +149,8 @@ const glyph = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
       const first = fields.find((f) => errors[f])
       if (first) { (form.elements.namedItem(first) as HTMLElement).focus(); return }
       const url = whatsappUrl(number, buildWhatsAppMessage(data))
+      // Counted in Google Analytics only if the visitor accepted analytics cookies (gtag exists only then).
+      ;(window as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'generate_lead', { method: 'WhatsApp' })
       // Open WhatsApp (app on phones, WhatsApp Web on computers). The visitor still presses Send there.
       const win = window.open(url, '_blank', 'noopener')
       if (!win) window.location.href = url

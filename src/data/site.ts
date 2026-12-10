@@ -28,6 +28,9 @@ export const company = {
   legalUpdated: '10 December 2026',
   /** Google Search Console HTML-tag verification for https://cheny4ngy1.github.io/webvora/.
    *  Keep it: removing the tag un-verifies the property. Null to leave the tag out. */
+  /** Google Analytics 4 Measurement ID (property "Webvora website"). Loaded only after the visitor accepts
+   *  the cookie banner (see AnalyticsConsent.astro). Null to remove analytics and the banner. */
+  gaMeasurementId: 'G-NR6KC446E9' as string | null,
   googleSiteVerification: 'hz5nv0LVcHv1KRLayx6ZfuM0j02QdntKbP7cX61woN4' as string | null,
 }
 

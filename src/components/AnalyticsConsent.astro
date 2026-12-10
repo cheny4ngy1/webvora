@@ -1,0 +1,74 @@
+---
+/**
+ * Google Analytics 4, loaded only after the visitor accepts in this banner.
+ * Nothing is loaded and no analytics cookie is set before that. The choice is kept in localStorage
+ * (key "webvora-analytics-consent"); "Cookie settings" in the footer ([data-consent-open]) reopens the banner.
+ * Declining after accepting stops collection and removes the _ga cookies.
+ * Shown only when company.gaMeasurementId is set; GA itself only loads in production builds.
+ */
+import { company } from '../data/site'
+const id = company.gaMeasurementId
+---
+{id && (
+  <section id="consent" data-ga-id={id} aria-label="Cookie consent" hidden
+    class="fixed inset-x-3 bottom-[5.5rem] z-[65] rounded-2xl bg-white p-5 text-ink shadow-[0_24px_60px_-18px_rgba(13,19,34,0.45),0_0_0_1px_rgba(13,19,34,0.08)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-[25rem]">
+    <p class="text-[0.95rem] font-bold">Help us improve this website</p>
+    <p class="mt-1.5 text-[0.88rem] leading-relaxed text-ink-2">
+      With your permission, we use Google Analytics cookies to see how visitors find and use this site. Nothing is collected unless you accept. <a href="/privacy/#analytics" class="font-semibold text-brand underline underline-offset-2">Privacy policy</a>
+    </p>
+    <div class="mt-4 flex gap-2.5">
+      <button type="button" data-consent="granted" class="btn-primary flex-1 justify-center !py-2.5 text-[0.9rem]">Accept</button>
+      <button type="button" data-consent="denied" class="btn-ghost flex-1 justify-center !py-2.5 text-[0.9rem]">Decline</button>
+    </div>
+  </section>
+)}
+
+<script>
+  const KEY = 'webvora-analytics-consent'
+  const banner = document.getElementById('consent')
+  if (banner) {
+    const id = banner.dataset.gaId!
+    const w = window as unknown as Record<string, unknown> & { dataLayer: unknown[]; gtag?: (...a: unknown[]) => void }
+    const read = () => { try { return localStorage.getItem(KEY) } catch { return null } }
+    const save = (v: string) => { try { localStorage.setItem(KEY, v) } catch { /* private mode: ask again next visit */ } }
+
+    const load = () => {
+      if (!import.meta.env.PROD || w.gtag) return
+      w[`ga-disable-${id}`] = false
+      w.dataLayer = w.dataLayer || []
+      // gtag must push the arguments object itself, not an array.
+      w.gtag = function () { w.dataLayer.push(arguments) } // eslint-disable-line prefer-rest-params
+      w.gtag('js', new Date())
+      w.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false })
+      const s = document.createElement('script')
+      s.async = true
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
+      document.head.appendChild(s)
+    }
+    const stop = () => {
+      w[`ga-disable-${id}`] = true
+      w.gtag?.('consent', 'update', { analytics_storage: 'denied' })
+      const host = location.hostname
+      const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`]
+      for (const c of document.cookie.split(';').map((x) => x.split('=')[0].trim()).filter((n) => n === '_ga' || n.startsWith('_ga_'))) {
+        for (const d of domains) document.cookie = `${c}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`
+      }
+    }
+
+    const choice = read()
+    if (choice === 'granted') load()
+    else if (choice !== 'denied') banner.hidden = false
+
+    banner.addEventListener('click', (e) => {
+      const v = (e.target as Element).closest<HTMLElement>('[data-consent]')?.dataset.consent
+      if (!v) return
+      save(v)
+      banner.hidden = true
+      if (v === 'granted') load()
+      else stop()
+    })
+    document.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('[data-consent-open]')) { banner.hidden = false; banner.querySelector<HTMLElement>('[data-consent="granted"]')?.focus() }
+    })
+  }
+</script>

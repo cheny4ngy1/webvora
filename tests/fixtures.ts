@@ -1,8 +1,17 @@
 import { test as base, expect } from '@playwright/test'
 export { expect }
 
-/** Blocks every request that isn't to the local preview server and records console errors. */
-export const test = base.extend<{ errors: string[] }>({
+/**
+ * errors: blocks every request that isn't to the local preview server and records console errors.
+ * analyticsConsent: the cookie-banner choice stored before each page loads ('denied' by default, so the banner
+ * stays out of the way); set it to null with test.use() to see the banner.
+ */
+export const test = base.extend<{ errors: string[]; analyticsConsent: string | null; consentSetup: void }>({
+  analyticsConsent: ['denied', { option: true }],
+  consentSetup: [async ({ page, analyticsConsent }, use) => {
+    if (analyticsConsent) await page.addInitScript((v) => localStorage.setItem('webvora-analytics-consent', v), analyticsConsent)
+    await use()
+  }, { auto: true }],
   errors: async ({ page }, use) => {
     const errors: string[] = []
     await page.route('**/*', (route) => {

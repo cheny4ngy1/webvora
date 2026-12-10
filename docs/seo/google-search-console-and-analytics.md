@@ -12,7 +12,15 @@ Search Console is set up for the GitHub Pages address:
 
 A sub-path site has no `robots.txt` that Google reads (it only reads `https://cheny4ngy1.github.io/robots.txt`), so the submitted sitemap is how Google finds the pages.
 
-When you move to your own domain, follow the steps below: add a Domain property and submit the new sitemap. Google Analytics 4 (Part 2) is not set up.
+Google Analytics 4 is set up too:
+
+- **Account and property:** account "Webvora", property "Webvora website" (Singapore time, SGD). There is one web stream for `https://cheny4ngy1.github.io/webvora`, with Measurement ID `G-NR6KC446E9`.
+- **Account settings:** Google's optional data-sharing settings are off. Google signals and ad personalisation are turned off in the tag.
+- **Consent:** GA loads only after a visitor clicks **Accept** in the cookie banner (`src/components/AnalyticsConsent.astro`). The choice is stored in the browser, and "Cookie settings" in the footer reopens the banner. Declining after accepting stops collection and deletes the `_ga` cookies. The Privacy policy describes this.
+- **Lead event:** the WhatsApp widget sends a `generate_lead` event (method `WhatsApp`) when someone accepted analytics and presses "Send via WhatsApp". To count it as a conversion, mark `generate_lead` as a key event under Admin, then Events (it appears after the first one is recorded).
+- **Turning it off:** to remove analytics, set `gaMeasurementId` to `null` in `src/data/site.ts`.
+
+When you move to your own domain, follow the steps below: add a Domain property and submit the new sitemap. Also change the GA web stream URL in GA, under Admin, then Data streams.
 
 ## Before you start
 
