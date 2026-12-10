@@ -118,3 +118,50 @@ The search for SME booking and CRM software returned directories such as Capterr
 3. **Nobody reviewed bundles a client dashboard.** Webvora's defensible position is "website + enquiries/bookings/customers dashboard for service businesses". It suits longer, specific searches (see the keyword strategy).
 4. **Content works.** Cost guides and checklists from competitors appear prominently for informational searches.
 5. **Trust signals are Webvora's gap.** Competitors show case studies and reviews. Webvora must not invent them. Add real projects and genuine reviews as they come.
+
+## Update, 11 December 2026: booking, subscriptions and industry searches
+
+**Method:**
+
+- Google autocomplete with the region set to Singapore (`suggestqueries.google.com`, `gl=sg`), for 28 seed phrases. The results are recorded in `keyword-strategy.md`.
+- Live web searches for:
+  - "website with booking system Singapore small business";
+  - "online booking system Singapore SME appointment software";
+  - "website subscription monthly plan Singapore SME web design";
+  - "website design for cleaning company Singapore";
+  - "pest control company website design Singapore";
+  - "renovation contractor website design Singapore".
+
+The same limits apply as above: the search tool is US-based, and no rankings, traffic or volumes are known.
+
+### What the results show (observations)
+
+1. **Booking-system searches are dominated by software directories.** Capterra Singapore and GetApp Singapore listings come first, for tools such as SimplyBook.me, Setmore, FlexBooker and WeBook. A few local agencies sell "booking system website" packages, for example justsimple.sg. A new site is unlikely to outrank the directories with a product page. A useful comparison guide is the more realistic route, so `/guides/website-booking-enquiry-system/` was written.
+   - Sources: <https://www.capterra.com.sg/software/140086/simplybook-me>, <https://www.getapp.sg/directory/83/reservation-online-booking/software>, <https://www.justsimple.sg/?p=11553>
+2. **Monthly website plans are an established model in Singapore.** Providers include:
+   - MyRepublic SME Web Services, Exabytes (setup fee plus a recurring fee) and Incentro's "Website Go-Subscription";
+   - DIY builders such as Vodien, which advertised from SGD 14.38/month in the listing seen.
+
+   Webvora's difference is not the monthly model itself but the **included business dashboard** and a **single published monthly price**. Any one-time costs are confirmed in writing, as the pricing page states.
+   - Sources: <https://myrepublic.net/sg/business/sme-web-services/>, <https://www.incentro.com/en-SG/services/subscription-based-website-building>, <https://www.exabytes.sg/?p=59673>, <https://www.whtop.com/plans/vodien.com/132503>
+3. **Industry searches ("cleaning / pest control website design") return mostly US agencies and template galleries**, such as WebFX, HubSpot, Jobber and 99designs, plus a few Singapore marketing articles from OOm and Zegashop. Few Singapore pages explain what an industry website needs, which leaves room for a locally specific guide. Hence `/guides/service-business-website-by-industry/`.
+   - Sources: <https://www.webfx.com/blog/home-services/pest-control-website-design-guide/>, <https://blog.hubspot.com/website/cleaning-website-design>, <https://www.oom.com.sg/how-to-market-pest-control-companies-in-singapore/>
+4. **Directories again.** Clutch has Singapore web-designer category pages by industry, for example healthcare and hospitality. These are off-site listing opportunities once Webvora has real projects (see `local-seo-and-authority.md`).
+   - Source: <https://clutch.co/sg/web-designers>
+
+### Regulatory facts used in the new guides
+
+These were verified from official pages on 11 December 2026. The guides tell readers to check current requirements with the agency.
+
+- **Cleaning:** general cleaning businesses need an NEA cleaning business licence. The enhanced framework took effect on 1 January 2024. Sources: <https://www.nea.gov.sg/our-services/public-cleanliness/cleaning-industry/cleaning-business-licence>, <https://www.nea.gov.sg/media/news/advisories/index/enhanced-cleaning-business-licensing-framework-takes-effect-on-1-january-2024>
+- **Pest control:** vector control operators register with NEA (the Vector Control Operator Certificate, through GoBusiness). Technicians and workers hold NEA licences or certificates. Sources: <https://gobusiness.gov.sg/browse-all-licences/National-Environment-Agency-(NEA)/Vector-Control-Operator-Certificate>, <https://sso.agc.gov.sg/SL/CVPA1998-RG3>
+- **Renovation:** only contractors listed in HDB's Directory of Renovation Contractors may carry out renovation work in HDB flats. Source: <https://www.hdb.gov.sg/cs/infoweb/business/renovation-contractors/renovation/directory-of-renovation-contractors-drc>
+- **PSG:** the grant supports pre-scoped solutions from pre-approved vendors, listed on GoBusiness. Applications must be made before signing or paying. Sources: <https://www.enterprisesg.gov.sg/financial-support/productivity-solutions-grant>, <https://grants.gobusiness.gov.sg/support/productivity-solutions-grant>
+- **NRIC collection:** under the PDPC's advisory guidelines, organisations generally shouldn't collect NRIC numbers unless the law requires it or an exception applies. Source: <https://www.pdpc.gov.sg/NRIC-faqs>
+
+### How Webvora can differentiate (strategy, not a claim of results)
+
+- Lead with "**website + enquiry and booking dashboard, one price**". No competitor reviewed bundles a client dashboard.
+- Be honest where competitors are vague: one published price, and a clear statement of what isn't included (messaging providers, payments).
+- Win specific searches with useful guides, rather than head terms against long-established agencies.
+- Build trust signals only from real things: real projects, real reviews and accurate directory profiles.

@@ -17,7 +17,7 @@ Google Analytics 4 is set up too:
 - **Account and property:** account "Webvora", property "Webvora website" (Singapore time, SGD). There is one web stream for `https://cheny4ngy1.github.io/webvora`, with Measurement ID `G-NR6KC446E9`.
 - **Account settings:** Google's optional data-sharing settings are off. Google signals and ad personalisation are turned off in the tag.
 - **Consent:** GA loads only after a visitor clicks **Accept** in the cookie banner (`src/components/AnalyticsConsent.astro`). The choice is stored in the browser, and "Cookie settings" in the footer reopens the banner. Declining after accepting stops collection and deletes the `_ga` cookies. The Privacy policy describes this.
-- **Lead event:** the WhatsApp widget sends a `generate_lead` event (method `WhatsApp`) when someone accepted analytics and presses "Send via WhatsApp". To count it as a conversion, mark `generate_lead` as a key event under Admin, then Events (it appears after the first one is recorded).
+- **Lead event:** the WhatsApp widget sends a `generate_lead` event (method `WhatsApp`) when someone accepted analytics and presses "Send via WhatsApp". `generate_lead` has **already been created as a GA4 key event** (Admin, then Events, then Key events), registered on 11 December 2026 with "Create with code" and no default value. It starts counting when the first enquiry from a consenting visitor arrives. No further set-up is needed.
 - **Turning it off:** to remove analytics, set `gaMeasurementId` to `null` in `src/data/site.ts`.
 
 When you move to your own domain, follow the steps below: add a Domain property and submit the new sitemap. Also change the GA web stream URL in GA, under Admin, then Data streams.
@@ -68,38 +68,27 @@ Copy the figures into the monthly report template (`monthly-seo-report-template.
 
 ## Part 2: Google Analytics 4
 
-### 1. Decide on consent first
+GA4 is already set up (see "Current status" above), so there's nothing to install. These are the checks to repeat after changing the tracking code, or after moving to your own domain.
 
-GA4 sets cookies and processes personal data, such as IP-derived location and device identifiers. Before installing it:
+### Check consent still works
 
-- decide whether to show a cookie-consent banner. One is recommended, and it is required for visitors from some jurisdictions;
-- update `src/pages/privacy.astro` to say that Google Analytics is used, what it collects and how to opt out.
+1. Open the site in a private window. The cookie banner appears, and the browser's network tab shows no request to `googletagmanager.com`.
+2. Click **Decline**, then reload. Still no Google requests.
+3. Use **Cookie settings** in the footer, then click **Accept**. A request to `googletagmanager.com/gtag/js?id=G-NR6KC446E9` and a `google-analytics.com/g/collect` request appear.
+4. The automated tests in `tests/analytics.spec.ts` check steps 1 to 3 on every deployment.
 
-### 2. Create the property
+### Check the lead event
 
-1. Go to <https://analytics.google.com>, then **Admin**, then **Create**, then **Property**.
-2. Set the time zone to **Singapore** and the currency to **SGD**.
-3. Create a **Web** data stream for the domain.
-4. Copy the **Measurement ID** (`G-XXXXXXXXXX`).
+After accepting analytics, open the WhatsApp widget, fill it in and press **Send via WhatsApp**. In **GA4**, then **Reports**, then **Realtime**, a `generate_lead` event should appear within a minute or so. It is already a key event.
 
-### 3. Add the tag to the site
+### Link GA4 and Search Console
 
-The site has no analytics code yet. Add the Google tag to `<head>` in `src/layouts/Base.astro`, using your Measurement ID, and load it only after consent if you use a consent banner. Then rebuild and redeploy.
+In GA4, go to **Admin**, then **Product links**, then **Search Console links**, and link the property to `https://cheny4ngy1.github.io/webvora/`. The Search Console reports then appear under **Reports**, then **Acquisition**. See "Current status" for whether this has been done.
 
-Recommended events to mark as **key events** in GA4, once the matching tracking is added:
+### When you move to your own domain
 
-- `generate_lead`: the contact form was successfully delivered. This is only possible once real delivery is enabled; see the README;
-- clicks on "Book a consultation" buttons;
-- clicks on `mailto:` and `tel:` links, once contact details are published.
-
-### 4. Link GA4 and Search Console
-
-In GA4, go to **Admin**, then **Product links**, then **Search Console links**, and link the property. The Search Console reports then appear under **Reports**, **Acquisition**.
-
-### 5. Verify
-
-- Open the site, then **GA4**, **Reports**, **Realtime**. Your visit should appear within a minute.
-- If you added an Internal Traffic filter, exclude your own office IP address.
+1. Change the web stream URL under **Admin**, then **Data streams**. The Measurement ID stays the same.
+2. Link the new Search Console property as well.
 
 ## Honest reporting rules
 

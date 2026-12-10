@@ -31,5 +31,6 @@ export const PAGES = [
   '/business-platform/customer-follow-ups/', '/business-platform/job-capture/', '/dashboard-showcase/', '/portfolio/',
   '/portfolio/timberlane-flooring/', '/portfolio/kinetiq-physio/', '/portfolio/neatly-cleaning/', '/how-it-works/', '/pricing/',
   '/seo-services/', '/about/', '/faq/', '/contact/', '/guides/', '/guides/website-cost-singapore/',
-  '/guides/small-business-website-checklist/', '/guides/website-design-and-seo/', '/privacy/', '/terms/',
+  '/guides/small-business-website-checklist/', '/guides/website-design-and-seo/', '/guides/website-booking-enquiry-system/',
+  '/guides/service-business-website-by-industry/', '/privacy/', '/terms/',
 ]

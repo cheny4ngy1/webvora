@@ -11,7 +11,7 @@
 //   - robots.txt, sitemap.xml, the web manifest and the 404 page behave correctly.
 // Nothing is fetched from the internet: the public URL is only used for comparisons.
 import { createServer } from 'node:http'
-import { readFile, stat } from 'node:fs/promises'
+import { readFile, readdir, stat } from 'node:fs/promises'
 import { extname, join, normalize } from 'node:path'
 
 const publicUrl = new URL((process.argv[2] ?? 'https://example.github.io/webvora-website').replace(/\/?$/, '/'))
@@ -54,7 +54,9 @@ const check = async (path, from) => {
 // sitemap
 const sitemap = await (await fetch(`${local}${BASE}sitemap.xml`)).text()
 const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
-if (pages.length !== 30) fail(`sitemap has ${pages.length} URLs, expected 30`)
+// Every built page except the 404 page should be in the sitemap.
+const built = (await readdir(DIST, { recursive: true })).filter((f) => f.endsWith('index.html') && !f.startsWith('404')).length
+if (pages.length !== built) fail(`sitemap has ${pages.length} URLs, but ${built} pages were built`)
 for (const p of pages) if (!p.startsWith(publicUrl.href)) fail(`sitemap URL ${p} is not under ${publicUrl.href}`)
 
 // robots.txt

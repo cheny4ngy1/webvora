@@ -59,7 +59,7 @@ export const guides: Guide[] = [
     title: 'How much does a business website cost in Singapore?',
     short: 'What you actually pay for, how one-off and monthly pricing compare, and the questions to ask before you sign.',
     description: 'What a small business website in Singapore really costs: design, hosting, domain, maintenance and changes, one-off vs monthly pricing, and questions to ask.',
-    published: '2026-12-10', updated: '2026-12-10', readingMinutes: 7,
+    published: '2026-12-10', updated: '2026-12-11', readingMinutes: 8,
   },
   {
     slug: 'small-business-website-checklist',
@@ -74,5 +74,19 @@ export const guides: Guide[] = [
     short: 'Why the way a website is planned and built decides how easily Google, and customers, can find it.',
     description: 'How website design affects SEO for small businesses: page structure, one page per service, speed, mobile design, local SEO and Search Console.',
     published: '2026-12-10', updated: '2026-12-10', readingMinutes: 6,
+  },
+  {
+    slug: 'website-booking-enquiry-system',
+    title: 'Online booking and enquiry systems for your website',
+    short: 'Enquiry forms, booking requests and instant booking compared, and how to choose one for a Singapore service business.',
+    description: 'How online booking and enquiry systems work for Singapore service businesses: forms vs instant booking, what to ask customers, PDPA, reminders and costs.',
+    published: '2026-12-11', updated: '2026-12-11', readingMinutes: 7,
+  },
+  {
+    slug: 'service-business-website-by-industry',
+    title: 'Website design for service businesses, industry by industry',
+    short: 'What a website should cover for cleaning, pest control, flooring, renovation, aircon, automotive and clinic businesses in Singapore.',
+    description: 'What a website needs for Singapore cleaning, pest control, flooring, renovation, aircon, car workshop and clinic businesses: pages, trust signals and forms.',
+    published: '2026-12-11', updated: '2026-12-11', readingMinutes: 8,
   },
 ]
