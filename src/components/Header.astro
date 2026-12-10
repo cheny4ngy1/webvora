@@ -1,0 +1,59 @@
+---
+import { stripBase } from '../lib/paths'
+import Logo from './Logo.astro'
+import { nav } from '../data/site'
+const path = stripBase(Astro.url.pathname)
+const current = (href: string) => path === href || (href !== '/' && path.startsWith(href))
+---
+<header id="site-header" class="sticky top-0 z-50 border-b border-transparent transition-colors duration-300 data-[scrolled]:border-line data-[scrolled]:bg-paper/85 data-[scrolled]:backdrop-blur-xl">
+  <div class="container-wv flex h-[4.5rem] items-center justify-between gap-6">
+    <a href="/" class="rounded-xl" aria-label="Webvora home"><Logo /></a>
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {nav.map((n) => (
+          <li>
+            <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}
+              class="rounded-full px-3.5 py-2 text-[0.93rem] font-semibold text-ink-2 transition hover:bg-ink/5 hover:text-ink aria-[current=page]:text-brand">{n.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="/contact/" class="btn-primary hidden !py-2.5 sm:inline-flex">Book a consultation</a>
+      <button id="menu-btn" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-white lg:hidden"
+        aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path data-open d="M4 7h16M4 12h16M4 17h16" /><path data-close class="hidden" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" hidden class="border-t border-line bg-paper lg:hidden">
+    <nav aria-label="Mobile" class="container-wv py-4">
+      <ul class="grid gap-1">
+        {[{ href: '/', label: 'Home' }, ...nav, { href: '/how-it-works/', label: 'How it works' }, { href: '/faq/', label: 'FAQ' }, { href: '/guides/', label: 'Guides' }, { href: '/contact/', label: 'Contact' }].map((n) => (
+          <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined} class="block rounded-2xl px-4 py-3 text-lg font-semibold text-ink hover:bg-ink/5 aria-[current=page]:text-brand">{n.label}</a></li>
+        ))}
+      </ul>
+      <a href="/contact/" class="btn-brand mt-4 w-full">Book a consultation</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const header = document.getElementById('site-header')!
+  const onScroll = () => header.toggleAttribute('data-scrolled', scrollY > 8)
+  onScroll(); addEventListener('scroll', onScroll, { passive: true })
+  const btn = document.getElementById('menu-btn')!
+  const menu = document.getElementById('mobile-menu')!
+  const set = (open: boolean) => {
+    menu.hidden = !open
+    btn.setAttribute('aria-expanded', String(open))
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+    btn.querySelector('[data-open]')!.classList.toggle('hidden', open)
+    btn.querySelector('[data-close]')!.classList.toggle('hidden', !open)
+    header.toggleAttribute('data-scrolled', open || scrollY > 8)
+  }
+  btn.addEventListener('click', () => set(menu.hidden))
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus() } })
+  matchMedia('(min-width: 1024px)').addEventListener('change', (m) => { if (m.matches) set(false) })
+</script>

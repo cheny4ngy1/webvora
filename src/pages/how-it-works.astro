@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Icon from '../components/Icon.astro'
+import CtaBand from '../components/CtaBand.astro'
+import { process } from '../data/site'
+const crumbs = [{ name: 'How it works', href: '/how-it-works/' }]
+const detail: Record<string, string[]> = {
+  '01': ['A conversation about your services, customers and goals', 'What your current website (if any) is doing well and badly', 'Which dashboard features matter most to you', 'A clear explanation of the plan, with costs confirmed in writing'],
+  '02': ['Page plan and structure', 'Design based on your brand, colours and photos', 'Service content written with you, in plain English', 'Search-friendly titles and descriptions for every page'],
+  '03': ['Your private owner login', 'Services, opening hours and booking preferences', 'Enquiry and job-request forms connected to your dashboard', 'Staff access with the right permissions, if you need it'],
+  '04': ['You review the full website on desktop and mobile', 'We make the agreed changes', 'Your domain is connected and the website goes live', 'Google Search Console set up and sitemap submitted'],
+  '05': ['Hosting, maintenance and monitoring', 'Content updates and fixes', 'Performance and security upkeep', 'Optional ongoing SEO with monthly reports'],
+}
+const schema = [{ '@type': 'HowTo', name: 'How to get a website and business dashboard with Webvora', step: process.map((p, i) => ({ '@type': 'HowToStep', position: i + 1, name: p.title, text: p.text })) }]
+---
+<Base title="How it works: from consultation to launch" description="How Webvora works: consultation, design and content, dashboard set-up, review and launch, then ongoing care for your website." breadcrumbs={crumbs} schema={schema}>
+  <PageHero eyebrow="How it works" crumbs={crumbs} title={'Five clear steps. <span class="serif-em text-brand">No surprises.</span>'}
+    lead="You run your business; we handle the website. Here’s exactly what happens from our first conversation to the day your website goes live, and after." />
+  <section class="container-wv py-20 sm:py-28">
+    <ol class="relative space-y-6 before:absolute before:top-4 before:bottom-4 before:left-[1.65rem] before:w-px before:bg-line sm:before:left-[2.15rem]">
+      {process.map((p) => (
+        <li class="relative grid gap-6 sm:grid-cols-[auto_1fr]" data-reveal>
+          <span class="relative z-10 grid h-14 w-14 place-items-center rounded-full border border-line bg-white font-serif text-2xl text-brand italic sm:h-[4.3rem] sm:w-[4.3rem]">{p.step}</span>
+          <div class="card grid gap-6 p-7 sm:p-9 lg:grid-cols-[0.9fr_1.1fr]">
+            <div><h2 class="text-2xl font-bold">{p.title}</h2><p class="mt-3 leading-relaxed text-muted">{p.text}</p></div>
+            <ul class="grid gap-2.5">{detail[p.step].map((d) => <li class="flex gap-2.5"><Icon name="check" size={18} class="mt-0.5 shrink-0 text-brand" stroke={2.2} />{d}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-12 max-w-2xl text-muted">Timelines depend on the number of pages and how quickly content is ready. We agree a timeline with you during the consultation.</p>
+  </section>
+  <CtaBand title="Start with step one." text="A free, no-obligation consultation. We’ll learn about your business and explain exactly how Webvora would work for you." />
+</Base>

@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro'
+import StatusBadge from './StatusBadge.astro'
+import { features } from '../data/site'
+const icons: Record<string, string> = {
+  'business-overview': 'layout', 'customer-management': 'users', 'enquiry-management': 'inbox', 'booking-management': 'calendar', 'review-management': 'star',
+  'notifications-automation': 'bell', 'business-assistant': 'spark', 'business-analytics': 'chart', 'customer-follow-ups': 'repeat', 'job-capture': 'camera',
+}
+interface Props { headingLevel?: 'h2' | 'h3' }
+const { headingLevel = 'h3' } = Astro.props
+const H = headingLevel
+---
+<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {features.map((f, i) => (
+    <li data-reveal style={`--d:${(i % 3) * 70}ms`}>
+      <a href={`/business-platform/${f.slug}/`} class="group card flex h-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_50px_-30px_rgba(67,56,202,0.45)]">
+        <div class="flex items-start justify-between gap-3">
+          <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-50 text-brand transition group-hover:bg-brand group-hover:text-white"><Icon name={icons[f.slug]} size={22} /></span>
+          <StatusBadge status={f.status} />
+        </div>
+        <H class="mt-5 text-lg font-bold">{f.name}</H>
+        <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{f.short}</p>
+        <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">Learn more<span class="sr-only"> about {f.name.toLowerCase()}</span> <Icon name="arrow" size={16} class="transition group-hover:translate-x-1" /></span>
+      </a>
+    </li>
+  ))}
+</ul>

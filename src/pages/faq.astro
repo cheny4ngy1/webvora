@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import FaqList from '../components/FaqList.astro'
+import CtaBand from '../components/CtaBand.astro'
+import { faqs } from '../data/site'
+const crumbs = [{ name: 'FAQ', href: '/faq/' }]
+const schema = [{ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]
+---
+<Base title="Frequently asked questions" description="Answers about Webvora’s S$250/month plan, what’s included, data privacy, messaging, SEO and how long it takes to launch your website." breadcrumbs={crumbs} schema={schema}>
+  <PageHero eyebrow="FAQ" crumbs={crumbs} title={'Questions, <span class="serif-em text-brand">answered.</span>'} lead="Everything business owners usually ask us before getting started. If your question isn’t here, get in touch." />
+  <section class="container-wv max-w-4xl py-20 sm:py-24"><FaqList /></section>
+  <CtaBand title="Still have a question?" text="Ask us anything about Webvora. We’ll give you a straight answer." />
+</Base>

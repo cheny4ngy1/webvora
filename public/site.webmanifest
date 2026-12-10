@@ -1,0 +1,14 @@
+{
+  "name": "Webvora",
+  "short_name": "Webvora",
+  "description": "Website design and business tools for Singapore small businesses.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f7f5f0",
+  "theme_color": "#0d1322",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

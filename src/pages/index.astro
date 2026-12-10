@@ -1,0 +1,244 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import FeatureGrid from '../components/FeatureGrid.astro'
+import Showcase from '../components/mockups/Showcase.astro'
+import PhoneJobForm from '../components/mockups/PhoneJobForm.astro'
+import Scaled from '../components/mockups/Scaled.astro'
+import Dashboard from '../components/mockups/Dashboard.astro'
+import DemoSite from '../components/mockups/DemoSite.astro'
+import PricingCard from '../components/PricingCard.astro'
+import ProcessSteps from '../components/ProcessSteps.astro'
+import FaqList from '../components/FaqList.astro'
+import CtaBand from '../components/CtaBand.astro'
+import hero from '../assets/renders/hero.png'
+import floor from '../assets/renders/floor.jpg'
+import { company, industries, plan, seoServices } from '../data/site'
+import { demos } from '../data/portfolio'
+import { guides } from '../data/seo'
+import { planOffer } from '../lib/schema'
+import { absUrl } from '../lib/paths'
+
+const schema = [{
+  '@type': 'WebSite', name: 'Webvora', inLanguage: 'en-SG',
+  ...(Astro.site ? { url: absUrl('/', Astro.site), publisher: { '@id': absUrl('/#organization', Astro.site) } } : {}),
+}, {
+  '@type': 'Service', name: plan.name, serviceType: 'Website design, hosting and business management software',
+  description: `${plan.summary} ${plan.pricePerPeriod} per business.`,
+  offers: planOffer(Astro.site),
+  areaServed: { '@type': 'Country', name: 'Singapore' },
+  provider: { '@id': Astro.site ? absUrl('/#organization', Astro.site) : '#organization' },
+}]
+---
+<Base title="Webvora | Website design and business software for Singapore SMEs"
+  description="Website design in Singapore with hosting, maintenance and a private dashboard for enquiries, bookings, customers and reviews. One plan, S$250/month."
+  schema={schema}>
+
+  <!-- HERO -->
+  <section class="grain relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute top-[-18rem] left-1/2 h-[40rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(67,56,202,0.16),transparent)]"></div>
+    <div class="container-wv relative pt-12 sm:pt-20">
+      <div class="mx-auto max-w-4xl text-center">
+        <h1>
+          <span class="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-4 py-1.5 text-sm font-semibold tracking-normal text-ink-2 backdrop-blur" data-reveal>
+            <span class="h-2 w-2 rounded-full bg-ok" aria-hidden="true"></span>Website design and business software for Singapore SMEs<span class="sr-only">:</span>
+          </span>
+          <span class="display mt-7 block" data-reveal style="--d:80ms">Your website. Your business tools. <span class="serif-em text-brand">One platform.</span></span>
+        </h1>
+        <p class="lead mx-auto mt-6 max-w-2xl" data-reveal style="--d:160ms">
+          We design, host and look after your website, and give you a private dashboard to manage enquiries, bookings, customers and reviews. One simple plan: <strong class="font-semibold text-ink">{plan.pricePerPeriod}.</strong>
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3" data-reveal style="--d:240ms">
+          <a href="/contact/" class="btn-primary">Book a free consultation <Icon name="arrow" size={18} /></a>
+          <a href="/dashboard-showcase/" class="btn-ghost">Take the dashboard tour</a>
+        </div>
+      </div>
+      <div class="relative mx-auto mt-10 max-w-6xl sm:mt-4" data-reveal style="--d:300ms">
+        <Image src={hero} alt="The Webvora dashboard on a laptop showing today’s bookings and enquiries, beside a phone showing a customer’s job request form" widths={[640, 960, 1280, 1600, 2000]} sizes="(min-width: 1216px) 1152px, 100vw" loading="eager" fetchpriority="high" class="h-auto w-full" />
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section aria-labelledby="ind-h" class="border-y border-line bg-white/60">
+    <div class="container-wv flex flex-col items-center gap-5 py-8 lg:flex-row lg:justify-between">
+      <h2 id="ind-h" class="text-sm font-semibold text-muted">Built for Singapore small businesses that take enquiries and bookings</h2>
+      <ul class="flex flex-wrap justify-center gap-2">
+        {industries.map((i) => <li class="rounded-full border border-line bg-white px-4 py-1.5 text-sm font-semibold text-ink-2">{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- TWO PILLARS -->
+  <section class="container-wv py-24 sm:py-32" aria-labelledby="pillars-h">
+    <div class="max-w-3xl">
+      <p class="eyebrow" data-reveal>More than a website</p>
+      <h2 id="pillars-h" class="h2 mt-4" data-reveal>Most websites stop at “Contact us”. <span class="serif-em text-muted">Yours keeps working.</span></h2>
+      <p class="lead mt-5" data-reveal>A Webvora website brings in enquiries and job requests. Your dashboard turns them into customers, bookings and reviews, without spreadsheets, sticky notes or missed messages.</p>
+    </div>
+    <div class="mt-14 grid gap-5 lg:grid-cols-2">
+      <a href="/website-design/" class="group card relative overflow-hidden p-8 transition hover:shadow-[0_30px_60px_-40px_rgba(13,19,34,0.5)] sm:p-10" data-reveal>
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-ink text-white"><Icon name="globe" size={24} /></span>
+        <h3 class="mt-6 text-2xl font-bold">A website that wins you work</h3>
+        <p class="mt-3 max-w-md leading-relaxed text-muted">Designed around your brand and your customers, fast on every phone, and built with SEO foundations from day one. Hosted and maintained by us.</p>
+        <span class="link-arrow mt-6">Website design <Icon name="arrow" size={16} /></span>
+        <div class="mt-8 -mr-24 -mb-28 rotate-[-2deg] transition duration-500 group-hover:rotate-0 sm:-mr-32">
+          <Scaled width={1280} class="rounded-2xl shadow-2xl"><DemoSite demo={demos[0]} /></Scaled>
+        </div>
+      </a>
+      <a href="/business-platform/" class="group card relative overflow-hidden bg-night p-8 text-white transition hover:shadow-[0_30px_60px_-40px_rgba(13,19,34,0.8)] sm:p-10" data-reveal style="--d:100ms">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white"><Icon name="layout" size={24} /></span>
+        <h3 class="mt-6 text-2xl font-bold">A dashboard that runs your day</h3>
+        <p class="mt-3 max-w-md leading-relaxed text-white/65">Customers, enquiries, bookings, reviews, follow-ups and job requests in one private dashboard that only your business can see.</p>
+        <span class="mt-6 inline-flex items-center gap-1.5 font-semibold text-glow">Business platform <Icon name="arrow" size={16} /></span>
+        <div class="mt-8 -mr-24 -mb-28 rotate-[2deg] transition duration-500 group-hover:rotate-0 sm:-mr-32">
+          <Scaled class="rounded-2xl shadow-2xl"><Dashboard view="overview" /></Scaled>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="bg-white py-24 sm:py-32" aria-labelledby="feat-h">
+    <div class="container-wv">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <p class="eyebrow" data-reveal>The business platform</p>
+          <h2 id="feat-h" class="h2 mt-4" data-reveal>Ten tools, one login, <span class="serif-em">no extra software.</span></h2>
+        </div>
+        <p class="max-w-md text-muted" data-reveal>Every feature is labelled honestly: available today, needing a connected provider (such as email or SMS delivery), or in development.</p>
+      </div>
+      <div class="mt-12"><FeatureGrid /></div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section class="relative overflow-hidden py-24 sm:py-32" aria-labelledby="tour-h">
+    <div class="container-wv">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow" data-reveal>Dashboard tour</p>
+        <h2 id="tour-h" class="h2 mt-4" data-reveal>See exactly what you’ll be working with.</h2>
+        <p class="lead mt-5" data-reveal>Click through the main screens. Everything shown is demo data for a fictional flooring business.</p>
+      </div>
+      <div class="mt-12"><Showcase idPrefix="home-tour" /></div>
+    </div>
+  </section>
+
+  <!-- JOB CAPTURE -->
+  <section class="bg-night py-24 text-white sm:py-32" aria-labelledby="jc-h">
+    <div class="container-wv grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <p class="eyebrow !text-glow" data-reveal>24/7 job capture</p>
+        <h2 id="jc-h" class="h2 mt-4" data-reveal>It’s 11:42 pm. <span class="serif-em text-glow">A customer needs a new floor.</span></h2>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/65" data-reveal>Your request form takes the job details, preferred date and photos, even when you’re closed. In the morning it’s waiting in your dashboard, flagged and ready to convert into a booking.</p>
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2" data-reveal>
+          {['Mobile-first request form', 'Photo uploads with safety checks', 'Opening hours shown honestly', 'Spam and flood protection'].map((t) => (
+            <li class="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-4 py-3"><Icon name="check" size={18} class="text-glow" stroke={2.2} />{t}</li>
+          ))}
+        </ul>
+        <a href="/business-platform/job-capture/" class="mt-9 inline-flex items-center gap-1.5 font-semibold text-glow hover:underline">How job capture works <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="relative mx-auto w-full max-w-md" data-reveal style="--d:120ms">
+        <Image src={floor} alt="" width={900} class="absolute -top-8 -right-6 hidden w-64 rotate-3 rounded-3xl opacity-80 shadow-2xl sm:block" />
+        <div class="relative mx-auto w-[78%] max-w-[330px]"><Scaled width={414}><PhoneJobForm /></Scaled></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="container-wv py-24 sm:py-32" aria-labelledby="pf-h">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <p class="eyebrow" data-reveal>Portfolio</p>
+        <h2 id="pf-h" class="h2 mt-4" data-reveal>Designed for the way your customers decide.</h2>
+        <p class="mt-4 text-muted" data-reveal>Three demonstration projects for fictional businesses, showing how we approach different industries.</p>
+      </div>
+      <a href="/portfolio/" class="btn-ghost self-start md:self-auto" data-reveal>View the portfolio</a>
+    </div>
+    <ul class="mt-12 grid gap-6 md:grid-cols-3">
+      {demos.map((d, i) => (
+        <li data-reveal style={`--d:${i * 90}ms`}>
+          <a href={`/portfolio/${d.slug}/`} class="group block">
+            <div class="overflow-hidden rounded-3xl p-5 transition duration-500 group-hover:-translate-y-1" style={`background:${d.palette[2]}`}>
+              <Scaled width={1280} class="rounded-xl shadow-xl"><DemoSite demo={d} /></Scaled>
+            </div>
+            <p class="mt-5 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Demo project · {d.industry}</p>
+            <h3 class="mt-1.5 text-xl font-bold group-hover:text-brand">{d.name}</h3>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="bg-sand/60 py-24 sm:py-32" aria-labelledby="how-h">
+    <div class="container-wv">
+      <div class="max-w-2xl">
+        <p class="eyebrow" data-reveal>How Webvora works</p>
+        <h2 id="how-h" class="h2 mt-4" data-reveal>From first chat to a website that works for you.</h2>
+      </div>
+      <div class="mt-12"><ProcessSteps /></div>
+      <a href="/how-it-works/" class="link-arrow mt-10">More about the process <Icon name="arrow" size={16} /></a>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="container-wv py-24 sm:py-32" aria-labelledby="price-h">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <p class="eyebrow" data-reveal>Pricing</p>
+      <h2 id="price-h" class="h2 mt-4" data-reveal>One plan. Everything your website needs.</h2>
+      <p class="lead mt-5" data-reveal>No tiers to compare. Your website, hosting, maintenance and business dashboard for {plan.pricePerPeriod}.</p>
+    </div>
+    <div data-reveal><PricingCard /></div>
+  </section>
+
+  <!-- SEO -->
+  <section class="bg-white py-24 sm:py-32" aria-labelledby="seo-h">
+    <div class="container-wv grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+      <div>
+        <p class="eyebrow" data-reveal>SEO services</p>
+        <h2 id="seo-h" class="h2 mt-4" data-reveal>Get found by customers searching in Singapore.</h2>
+        <p class="lead mt-5" data-reveal>Every Webvora website starts with strong SEO foundations. For businesses that want to grow further, we offer ongoing SEO work with clear monthly reporting, and no promises of guaranteed rankings.</p>
+        <a href="/seo-services/" class="btn-primary mt-8" data-reveal>Explore SEO services</a>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {seoServices.slice(0, 6).map((s, i) => (
+          <li class="rounded-3xl border border-line p-6" data-reveal style={`--d:${(i % 2) * 80}ms`}>
+            <h3 class="font-bold">{s.title}</h3><p class="mt-2 text-[0.93rem] leading-relaxed text-muted">{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="border-t border-line py-24 sm:py-28" aria-labelledby="gd-h">
+    <div class="container-wv">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl"><p class="eyebrow" data-reveal>Guides</p><h2 id="gd-h" class="h2 mt-4" data-reveal>Planning a new website? Start here.</h2></div>
+        <a href="/guides/" class="btn-ghost self-start sm:self-auto" data-reveal>All guides</a>
+      </div>
+      <ul class="mt-10 grid gap-4 md:grid-cols-3">
+        {guides.map((g, i) => (
+          <li data-reveal style={`--d:${i * 70}ms`}><a href={`/guides/${g.slug}/`} class="card flex h-full flex-col p-6 transition hover:border-brand/40">
+            <h3 class="text-lg leading-snug font-bold">{g.title}</h3><p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{g.short}</p>
+            <span class="link-arrow mt-5">Read the guide <Icon name="arrow" size={16} /></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container-wv grid gap-12 py-24 sm:py-32 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="faq-h">
+    <div>
+      <p class="eyebrow" data-reveal>Questions</p>
+      <h2 id="faq-h" class="h2 mt-4" data-reveal>Straight answers.</h2>
+      <p class="mt-5 text-muted" data-reveal>Based in {company.location}. Can’t find your question? Ask us directly.</p>
+      <div class="mt-7 flex flex-wrap gap-3"><a href="/faq/" class="btn-ghost">All questions</a><a href="/contact/" class="btn-primary">Contact us</a></div>
+    </div>
+    <FaqList limit={5} />
+  </section>
+
+  <CtaBand />
+</Base>

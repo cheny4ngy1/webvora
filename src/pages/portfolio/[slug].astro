@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import Icon from '../../components/Icon.astro'
+import Scaled from '../../components/mockups/Scaled.astro'
+import DemoSite from '../../components/mockups/DemoSite.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import { demos, type Demo } from '../../data/portfolio'
+export function getStaticPaths() { return demos.map((d) => ({ params: { slug: d.slug }, props: { demo: d } })) }
+interface Props { demo: Demo }
+const { demo: d } = Astro.props
+const crumbs = [{ name: 'Portfolio', href: '/portfolio/' }, { name: d.name, href: `/portfolio/${d.slug}/` }]
+const others = demos.filter((x) => x.slug !== d.slug)
+---
+<Base title={`${d.name}: demo ${d.industry.toLowerCase()} website`} description={`Demo project: ${d.summary}`} breadcrumbs={crumbs}>
+  <PageHero eyebrow={`Demo project · ${d.industry}`} crumbs={crumbs} title={d.name} lead={d.summary}>
+    <p class="mt-6 inline-flex items-center gap-2 rounded-full bg-warn-50 px-4 py-2 text-sm font-semibold text-warn" data-reveal><Icon name="flask" size={16} />Fictional business created for demonstration. Not a Webvora client.</p>
+  </PageHero>
+  <section class="container-wv py-16 sm:py-20" aria-label="Website designs">
+    <div class="grid items-end gap-6 rounded-[2rem] p-5 sm:p-10 lg:grid-cols-[1fr_0.3fr]" style={`background:${d.palette[2]}`}>
+      <figure class="m-0" data-reveal><Scaled width={1280} class="rounded-2xl shadow-2xl"><DemoSite demo={d} /></Scaled><figcaption class="mt-3 text-sm text-muted">Desktop homepage design.</figcaption></figure>
+      <figure class="m-0 mx-auto w-2/3 sm:w-1/2 lg:w-full" data-reveal style="--d:100ms"><Scaled width={390} class="rounded-[2rem] shadow-2xl"><DemoSite demo={d} device="mobile" /></Scaled><figcaption class="mt-3 text-sm text-muted">Mobile homepage.</figcaption></figure>
+    </div>
+  </section>
+  <section class="container-wv grid gap-14 pb-10 lg:grid-cols-[1fr_1fr]">
+    <div>
+      <h2 class="text-2xl font-bold" data-reveal>The brief</h2>
+      <p class="mt-4 text-lg leading-relaxed text-ink-2" data-reveal>{d.challenge}</p>
+      <h2 class="mt-12 text-2xl font-bold" data-reveal>Our approach</h2>
+      <ul class="mt-5 space-y-3">{d.approach.map((a) => <li class="flex gap-3" data-reveal><Icon name="check" size={20} class="mt-1 shrink-0 text-brand" stroke={2.2} /><span class="leading-relaxed">{a}</span></li>)}</ul>
+    </div>
+    <div class="space-y-5">
+      <div class="card p-7" data-reveal><h2 class="font-bold">Pages</h2><ul class="mt-4 flex flex-wrap gap-2">{d.pages.map((p) => <li class="rounded-full bg-sand px-3.5 py-1.5 text-sm font-semibold">{p}</li>)}</ul></div>
+      <div class="card p-7" data-reveal><h2 class="font-bold">Dashboard set-up</h2><ul class="mt-4 space-y-2.5">{d.platform.map((p) => <li class="flex gap-2.5 text-muted"><Icon name="check" size={18} class="mt-0.5 text-ok" stroke={2.2} />{p}</li>)}</ul></div>
+      <div class="card p-7" data-reveal><h2 class="font-bold">Colour palette</h2><div class="mt-4 flex gap-3">{d.palette.map((c) => <span class="flex flex-col items-center gap-2 text-xs text-muted"><span class="h-14 w-14 rounded-2xl ring-1 ring-black/10" style={`background:${c}`}></span>{c}</span>)}</div></div>
+    </div>
+  </section>
+  <nav aria-label="Other demo projects" class="container-wv grid gap-4 pt-10 sm:grid-cols-2">
+    {others.map((o) => <a href={`/portfolio/${o.slug}/`} class="card flex items-center justify-between p-6 transition hover:border-brand/40"><span><span class="block text-sm text-muted">Demo project</span><span class="font-bold">{o.name}</span></span><Icon name="arrow" /></a>)}
+  </nav>
+  <CtaBand />
+</Base>

@@ -1,0 +1,223 @@
+---
+/**
+ * A faithful HTML mock-up of the Webvora dashboard, drawn at a fixed 1180px design width and
+ * scaled to fit (see Scaled.astro). All data is fictional: "Timberlane Flooring Co." is a demo
+ * business and every person named here is invented. Hidden from assistive technology; the
+ * surrounding figure describes it instead.
+ */
+import { Image } from 'astro:assets'
+import floor from '../../assets/renders/floor.jpg'
+import floor2 from '../../assets/renders/floor-detail.jpg'
+
+export type View = 'overview' | 'customers' | 'enquiries' | 'bookings' | 'reviews' | 'analytics' | 'jobs'
+interface Props { view: View }
+const { view } = Astro.props
+
+const navItems: [View | string, string][] = [
+  ['overview', 'Overview'], ['enquiries', 'Enquiries'], ['jobs', 'Job capture'], ['customers', 'Customers'], ['bookings', 'Bookings'],
+  ['reviews', 'Reviews'], ['followups', 'Follow-ups'], ['analytics', 'Analytics'], ['assistant', 'Assistant'], ['website', 'Website'],
+]
+const titles: Record<View, [string, string]> = {
+  overview: ['Good morning, Daniel', 'Here’s what’s happening at Timberlane today.'],
+  customers: ['Customers', '248 customers · 12 added this month'],
+  enquiries: ['Enquiries', 'Track every lead from first message to booked job.'],
+  bookings: ['Bookings', 'Week of 14 December'],
+  reviews: ['Reviews', 'Review requests and responses'],
+  analytics: ['Analytics', 'Last 30 days compared with the 30 days before'],
+  jobs: ['Job capture', 'Requests from your 24/7 request form'],
+}
+const pill: Record<string, string> = {
+  New: 'bg-[#eef0ff] text-[#3a30b3]', 'In progress': 'bg-[#fdf3e1] text-[#9a5b00]', Won: 'bg-[#e7f6ef] text-[#0f7a55]', Closed: 'bg-slate-100 text-slate-600',
+  Confirmed: 'bg-[#e7f6ef] text-[#0f7a55]', Pending: 'bg-[#fdf3e1] text-[#9a5b00]', Completed: 'bg-slate-100 text-slate-600',
+  Sent: 'bg-[#eef0ff] text-[#3a30b3]', Responded: 'bg-[#e7f6ef] text-[#0f7a55]', Reminder: 'bg-[#fdf3e1] text-[#9a5b00]',
+  Converted: 'bg-[#e7f6ef] text-[#0f7a55]', Contacted: 'bg-[#eef0ff] text-[#3a30b3]', 'Outside hours': 'bg-[#fdf3e1] text-[#9a5b00]',
+}
+const P = (s: string) => `inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${pill[s] ?? 'bg-slate-100 text-slate-600'}`
+const initials = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('')
+const bars = [4, 6, 5, 8, 7, 9, 6, 10, 8, 11, 9, 12]
+const prev = [3, 5, 5, 6, 6, 7, 5, 8, 7, 8, 8, 9]
+---
+<div class="mock w-[1180px] overflow-hidden rounded-[18px] bg-[#f6f7fb] text-[13px] text-[#0d1322] ring-1 ring-black/10" aria-hidden="true">
+  <!-- browser chrome -->
+  <div class="flex h-10 items-center gap-2 border-b border-black/5 bg-white px-4">
+    <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span><span class="h-3 w-3 rounded-full bg-[#febc2e]"></span><span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+    <div class="mx-auto flex h-6 w-[420px] items-center justify-center gap-1.5 rounded-md bg-[#f1f2f6] text-[11px] text-slate-500">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6.5 11h11v9h-11zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Webvora dashboard · demo
+    </div>
+  </div>
+  <div data-app class="flex h-[680px]">
+    <!-- sidebar -->
+    <aside class="flex w-[212px] shrink-0 flex-col bg-[#0f1530] px-3 py-4 text-white/70">
+      <div class="flex items-center gap-2 px-2 pb-5">
+        <span class="grid h-7 w-7 place-items-center rounded-lg bg-white text-[11px] font-black text-[#0f1530]">W</span>
+        <span class="text-[14px] font-bold text-white">Webvora</span>
+      </div>
+      <div class="mb-4 rounded-xl bg-white/[0.06] px-3 py-2.5">
+        <p class="text-[10px] tracking-wider text-white/40 uppercase">Business</p>
+        <p class="mt-0.5 font-semibold text-white">Timberlane Flooring</p>
+      </div>
+      {navItems.map(([id, label]) => (
+        <div class:list={['flex items-center gap-2.5 rounded-lg px-3 py-[7px]', id === view ? 'bg-[#4338ca] text-white shadow-[0_6px_16px_-6px_rgba(67,56,202,.8)]' : '']}>
+          <span class:list={['h-1.5 w-1.5 rounded-full', id === view ? 'bg-white' : 'bg-white/25']}></span>{label}
+          {id === 'jobs' && <span class="ml-auto rounded-full bg-[#8b9cff]/25 px-1.5 text-[10px] font-bold text-[#c9d0ff]">3</span>}
+          {id === 'enquiries' && <span class="ml-auto rounded-full bg-white/10 px-1.5 text-[10px] font-bold">4</span>}
+        </div>
+      ))}
+      <div class="mt-auto flex items-center gap-2.5 rounded-xl bg-white/[0.06] px-3 py-2.5">
+        <span class="grid h-7 w-7 place-items-center rounded-full bg-[#c79a63] text-[11px] font-bold text-white">DL</span>
+        <div><p class="font-semibold text-white">Daniel L.</p><p class="text-[10px] text-white/45">Owner</p></div>
+      </div>
+    </aside>
+
+    <section class="min-w-0 flex-1 overflow-hidden px-7 py-6">
+      <div class="flex items-end justify-between">
+        <div><p class="text-[22px] font-bold tracking-tight">{titles[view][0]}</p><p class="mt-1 text-slate-500">{titles[view][1]}</p></div>
+        <div class="flex gap-2">
+          <span class="rounded-lg border border-black/10 bg-white px-3 py-2 font-semibold text-slate-600">Search</span>
+          <span class="rounded-lg bg-[#0d1322] px-3 py-2 font-semibold text-white">+ New booking</span>
+        </div>
+      </div>
+
+      {view === 'overview' && (
+        <div class="mt-5 grid grid-cols-4 gap-3.5">
+          {[['Bookings today', '6', '2 site visits · 4 installs'], ['New enquiries', '4', '1 needs a reply today'], ['Job requests', '3', '2 arrived after hours'], ['Average rating', '4.9', 'from 37 responses']].map(([k, v, s]) => (
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-black/5"><p class="text-slate-500">{k}</p><p class="mt-1.5 text-[28px] font-bold tracking-tight">{v}</p><p class="mt-0.5 text-[11.5px] text-slate-400">{s}</p></div>
+          ))}
+          <div class="col-span-2 rounded-2xl bg-white p-4 ring-1 ring-black/5">
+            <div class="flex justify-between"><p class="font-bold">Today’s schedule</p><p class="text-slate-400">Mon 14 Dec</p></div>
+            {[['9:00', 'Site visit · measure living room', 'Rachel Tan', 'Confirmed'], ['11:30', 'SPC flooring install (day 1)', 'Arjun Nair', 'Confirmed'], ['14:00', 'Engineered timber samples', 'Siti Rahman', 'Pending'], ['16:30', 'Aftercare check', 'Marcus Lim', 'Confirmed']].map(([t, w, c, s]) => (
+              <div class="mt-3 flex items-center gap-3 rounded-xl bg-[#f6f7fb] px-3 py-2.5"><span class="w-11 font-bold text-[#4338ca]">{t}</span><div class="min-w-0 flex-1"><p class="truncate font-semibold">{w}</p><p class="text-[11.5px] text-slate-500">{c}</p></div><span class={P(s)}>{s}</span></div>
+            ))}
+          </div>
+          <div class="col-span-2 rounded-2xl bg-white p-4 ring-1 ring-black/5">
+            <p class="font-bold">Needs attention</p>
+            {[['Job request from Jia Hui Wong', 'Arrived 11:42 pm · 3 photos', 'Outside hours'], ['Enquiry from Kelvin Ong', 'Waiting 2 days for a reply', 'New'], ['Booking needs an outcome', 'Yesterday · Benjamin Goh', 'Pending']].map(([a, b, s]) => (
+              <div class="mt-3 flex items-center gap-3 border-b border-black/5 pb-3 last:border-0"><span class="grid h-8 w-8 place-items-center rounded-full bg-[#eef0ff] text-[11px] font-bold text-[#4338ca]">!</span><div class="flex-1"><p class="font-semibold">{a}</p><p class="text-[11.5px] text-slate-500">{b}</p></div><span class={P(s)}>{s}</span></div>
+            ))}
+            <div class="mt-3 rounded-xl bg-[#0f1530] p-3 text-white/80"><p class="text-[11px] font-semibold text-[#c9d0ff]">Assistant</p><p class="mt-1">You have 2 site visits tomorrow and 1 open quote older than 5 days.</p></div>
+          </div>
+        </div>
+      )}
+
+      {view === 'customers' && (
+        <div class="mt-5 grid grid-cols-[1fr_300px] gap-4">
+          <div class="overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
+            <div class="grid grid-cols-[1.4fr_1.3fr_1fr_.8fr] bg-[#f6f7fb] px-4 py-2.5 text-[11px] font-semibold tracking-wide text-slate-500 uppercase"><span>Customer</span><span>Contact</span><span>Last booking</span><span>Bookings</span></div>
+            {[['Rachel Tan', 'rachel.t@example.com', '14 Dec 2026', '3'], ['Arjun Nair', '+65 •••• 2231', '14 Dec 2026', '2'], ['Siti Rahman', 'siti.r@example.com', '14 Dec 2026', '1'], ['Marcus Lim', '+65 •••• 8810', '2 Dec 2026', '4'], ['Jia Hui Wong', 'jiahui@example.com', '—', '0'], ['Kelvin Ong', '+65 •••• 4572', '18 Nov 2026', '1'], ['Priya Menon', 'priya.m@example.com', '9 Nov 2026', '2'], ['Benjamin Goh', '+65 •••• 3307', '13 Dec 2026', '1']].map(([n, c, l, b], i) => (
+              <div class:list={['grid grid-cols-[1.4fr_1.3fr_1fr_.8fr] items-center border-t border-black/5 px-4 py-2.5', i === 0 && 'bg-[#eef0ff]/60']}>
+                <span class="flex items-center gap-2.5 font-semibold"><span class="grid h-7 w-7 place-items-center rounded-full bg-[#e0e3ff] text-[10.5px] font-bold text-[#3a30b3]">{initials(n)}</span>{n}</span>
+                <span class="text-slate-500">{c}</span><span class="text-slate-500">{l}</span><span class="font-semibold">{b}</span>
+              </div>
+            ))}
+          </div>
+          <div class="rounded-2xl bg-white p-4 ring-1 ring-black/5">
+            <div class="flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-full bg-[#4338ca] font-bold text-white">RT</span><div><p class="text-[15px] font-bold">Rachel Tan</p><p class="text-slate-500">Customer since Mar 2026</p></div></div>
+            <p class="mt-4 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">History</p>
+            {[['Site visit booked', '14 Dec · Confirmed'], ['Enquiry won', '10 Dec · Living room, vinyl'], ['Review left ★★★★★', 'Apr 2026']].map(([a, b]) => (
+              <div class="mt-2.5 flex gap-2.5"><span class="mt-1 h-2 w-2 rounded-full bg-[#4338ca]"></span><div><p class="font-semibold">{a}</p><p class="text-[11.5px] text-slate-500">{b}</p></div></div>
+            ))}
+            <p class="mt-4 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">Team note</p>
+            <p class="mt-1.5 rounded-xl bg-[#fdf3e1] p-3 text-[#6b4300]">Prefers morning visits. Building needs lift booking 2 days ahead.</p>
+          </div>
+        </div>
+      )}
+
+      {view === 'enquiries' && (
+        <div class="mt-5 grid grid-cols-4 gap-3.5">
+          {[['New', [['Kelvin Ong', 'Kitchen vinyl, approx. 18 m²', '2 days'], ['Hui Min Lee', 'Replace parquet in bedroom', '5 h'], ['Ahmad Faiz', 'Office SPC flooring quote', '1 h'], ['Grace Lim', 'Skirting replacement', '20 min']]],
+            ['In progress', [['Siti Rahman', 'Engineered timber, 3 rooms', 'Samples 14 Dec'], ['Priya Menon', 'Whole-flat vinyl', 'Quote sent']]],
+            ['Won', [['Rachel Tan', 'Living room vinyl', 'Booked'], ['Arjun Nair', 'SPC install', 'Booked'], ['Marcus Lim', 'Stair nosing', 'Completed']]],
+            ['Closed', [['Wei Jie Tan', 'Outside service area', '']]]].map(([col, items]) => (
+            <div class="rounded-2xl bg-[#eceef4] p-2.5">
+              <div class="flex items-center justify-between px-1.5 pb-2"><span class={P(col as string)}>{col}</span><span class="font-semibold text-slate-400">{(items as string[][]).length}</span></div>
+              {(items as string[][]).map(([n, d, t]) => (
+                <div class="mb-2 rounded-xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,.04)] ring-1 ring-black/5"><p class="font-semibold">{n}</p><p class="mt-0.5 text-slate-500">{d}</p>{t && <p class="mt-2 text-[11px] font-semibold text-[#4338ca]">{t}</p>}</div>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {view === 'bookings' && (
+        <div class="mt-5 overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
+          <div class="grid grid-cols-[56px_repeat(5,1fr)] border-b border-black/5 text-center text-[12px] font-semibold text-slate-500">
+            <span></span>{['Mon 14', 'Tue 15', 'Wed 16', 'Thu 17', 'Fri 18'].map((d, i) => <span class:list={['py-2.5', i === 0 && 'text-[#4338ca]']}>{d}</span>)}
+          </div>
+          <div class="relative grid h-[500px] grid-cols-[56px_repeat(5,1fr)]">
+            <div class="text-right text-[11px] text-slate-400">{['9 am', '10', '11', '12 pm', '1', '2', '3', '4', '5'].map((h) => <p class="h-[55.5px] pr-2 pt-1">{h}</p>)}</div>
+            {[0, 1, 2, 3, 4].map(() => <div class="border-l border-black/5 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_55px,rgba(0,0,0,.05)_55px,rgba(0,0,0,.05)_55.5px)]"></div>)}
+            {[[0, 0, 1, 'Site visit · Rachel Tan', 'c'], [0, 2.5, 4, 'SPC install · Arjun Nair', 'c'], [0, 5, 1.2, 'Samples · Siti Rahman', 'p'], [0, 7.5, 1, 'Aftercare · Marcus Lim', 'c'], [1, 0, 6, 'SPC install (day 2) · Arjun Nair', 'c'], [2, 1, 1, 'Site visit · Priya Menon', 'p'], [2, 4, 1.5, 'Quote review · Kelvin Ong', 'c'], [3, 0.5, 5, 'Timber install · Siti Rahman', 'p'], [4, 2, 1, 'Site visit · Hui Min Lee', 'c'], [4, 5.5, 2, 'Stair nosing · Benjamin Goh', 'c']].map(([d, s, h, l, k]) => (
+              <div class:list={['absolute rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold', k === 'c' ? 'bg-[#e0e3ff] text-[#2b2390] ring-1 ring-[#4338ca]/20' : 'bg-[#fdf3e1] text-[#7a4700] ring-1 ring-[#9a5b00]/20']}
+                style={`left:calc(56px + (100% - 56px) / 5 * ${d} + 4px);width:calc((100% - 56px) / 5 - 8px);top:${(s as number) * 55.5 + 3}px;height:${(h as number) * 55.5 - 6}px`}>
+                {l}<span class="mt-0.5 block font-normal opacity-70">{k === 'c' ? 'Confirmed' : 'Pending'}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {view === 'reviews' && (
+        <div class="mt-5 grid grid-cols-[260px_1fr] gap-4">
+          <div class="space-y-3.5">
+            <div class="rounded-2xl bg-[#0f1530] p-5 text-white"><p class="text-white/60">Average rating</p><p class="mt-1 text-[40px] font-bold tracking-tight">4.9<span class="text-[16px] text-white/50"> / 5</span></p><p class="text-[#ffd27a]">★★★★★</p><p class="mt-2 text-white/50">37 responses</p></div>
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-black/5"><p class="text-slate-500">Response rate</p><p class="mt-1 text-[26px] font-bold">62%</p><div class="mt-2 h-2 rounded-full bg-[#eef0ff]"><div class="h-2 w-[62%] rounded-full bg-[#4338ca]"></div></div></div>
+          </div>
+          <div class="overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
+            <div class="grid grid-cols-[1.3fr_1.2fr_.9fr_.8fr] bg-[#f6f7fb] px-4 py-2.5 text-[11px] font-semibold tracking-wide text-slate-500 uppercase"><span>Customer</span><span>Job</span><span>Requested</span><span>Status</span></div>
+            {[['Marcus Lim', 'Stair nosing', '3 Dec', 'Responded'], ['Benjamin Goh', 'Bedroom vinyl', '13 Dec', 'Sent'], ['Priya Menon', 'Whole-flat vinyl', '28 Nov', 'Responded'], ['Kelvin Ong', 'Kitchen repair', '20 Nov', 'Reminder'], ['Rachel Tan', 'Living room', '2 Apr', 'Responded'], ['Nur Aisyah', 'Office SPC', '25 Nov', 'Sent']].map(([n, j, d, s]) => (
+              <div class="grid grid-cols-[1.3fr_1.2fr_.9fr_.8fr] items-center border-t border-black/5 px-4 py-3"><span class="font-semibold">{n}</span><span class="text-slate-500">{j}</span><span class="text-slate-500">{d}</span><span><span class={P(s)}>{s}</span></span></div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {view === 'analytics' && (
+        <div class="mt-5 grid grid-cols-4 gap-3.5">
+          {[['Bookings', '86', '+14%'], ['Completed', '71', '+9%'], ['New customers', '23', '+5'], ['No-show rate', '2.3%', '−1.1 pts']].map(([k, v, d]) => (
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-black/5"><p class="text-slate-500">{k}</p><p class="mt-1.5 text-[28px] font-bold tracking-tight">{v}</p><p class="mt-0.5 text-[11.5px] font-semibold text-[#0f7a55]">{d} vs previous</p></div>
+          ))}
+          <div class="col-span-3 rounded-2xl bg-white p-5 ring-1 ring-black/5">
+            <div class="flex items-center justify-between"><p class="font-bold">Bookings per week</p><p class="flex items-center gap-3 text-[11.5px] text-slate-500"><span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-[#4338ca]"></span>This period</span><span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-[#c9cdea]"></span>Previous</span></p></div>
+            <div class="mt-4 flex h-[250px] items-end gap-3 border-b border-black/10 pb-px">
+              {bars.map((b, i) => (
+                <div class="flex flex-1 items-end gap-1"><div class="flex-1 rounded-t-[4px] bg-[#c9cdea]" style={`height:${prev[i] * 19}px`}></div><div class="flex-1 rounded-t-[4px] bg-[#4338ca]" style={`height:${b * 19}px`}></div></div>
+              ))}
+            </div>
+            <div class="mt-2 flex justify-between text-[11px] text-slate-400"><span>Wk 1</span><span>Wk 6</span><span>Wk 12</span></div>
+          </div>
+          <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5">
+            <p class="font-bold">Top services</p>
+            {[['SPC flooring', 34], ['Vinyl flooring', 27], ['Engineered timber', 15], ['Repairs', 10]].map(([s, n]) => (
+              <div class="mt-3.5"><div class="flex justify-between"><span>{s}</span><span class="font-semibold">{n}</span></div><div class="mt-1.5 h-1.5 rounded-full bg-[#eef0ff]"><div class="h-1.5 rounded-full bg-[#4338ca]" style={`width:${(n as number) / 34 * 100}%`}></div></div></div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {view === 'jobs' && (
+        <div class="mt-5 grid grid-cols-[1fr_400px] gap-4">
+          <div class="space-y-2.5">
+            {[['Jia Hui Wong', 'Bedroom floor lifting near the window. Looking to replace with vinyl.', '11:42 pm', 'Outside hours', true], ['Ahmad Faiz', 'Office pantry, approx. 25 m², SPC please.', '9:10 am', 'New', false], ['Grace Lim', 'Skirting replacement in living room', 'Yesterday', 'Contacted', false], ['Hui Min Lee', 'Parquet removal and vinyl installation', 'Sat', 'Converted', false]].map(([n, d, t, s, sel]) => (
+              <div class:list={['rounded-2xl bg-white p-4 ring-1', sel ? 'ring-2 ring-[#4338ca]' : 'ring-black/5']}>
+                <div class="flex items-center justify-between"><p class="font-bold">{n}</p><span class={P(s as string)}>{s}</span></div>
+                <p class="mt-1 text-slate-500">{d}</p><p class="mt-2 text-[11px] text-slate-400">JR-{(n as string).length * 7919 % 100000} · {t}</p>
+              </div>
+            ))}
+          </div>
+          <div class="rounded-2xl bg-white p-4 ring-1 ring-black/5">
+            <div class="flex items-center justify-between"><p class="text-[15px] font-bold">Jia Hui Wong</p><span class={P('Outside hours')}>Outside hours</span></div>
+            <p class="mt-1 text-slate-500">Preferred: Sat 19 Dec · Morning · Tampines</p>
+            <div class="mt-3 grid grid-cols-3 gap-2">
+              <Image src={floor} alt="" width={240} class="aspect-square rounded-xl object-cover" />
+              <Image src={floor2} alt="" width={240} class="aspect-square rounded-xl object-cover" />
+              <Image src={floor} alt="" width={240} class="aspect-square rounded-xl object-cover object-right" />
+            </div>
+            <p class="mt-3 rounded-xl bg-[#f6f7fb] p-3">“Bedroom floor lifting near the window. Looking to replace with vinyl, around 12 m².”</p>
+            <div class="mt-3 grid grid-cols-2 gap-2"><span class="rounded-lg bg-[#0d1322] py-2 text-center font-semibold text-white">Convert to customer</span><span class="rounded-lg border border-black/10 py-2 text-center font-semibold">Create booking</span></div>
+            <p class="mt-3 text-[11.5px] text-slate-400">Acknowledgement draft ready · needs your approval</p>
+          </div>
+        </div>
+      )}
+    </section>
+  </div>
+</div>

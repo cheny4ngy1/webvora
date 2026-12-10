@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Icon from '../components/Icon.astro'
+import CtaBand from '../components/CtaBand.astro'
+import FaqList from '../components/FaqList.astro'
+import { seoServices } from '../data/site'
+import { seoFaqs } from '../data/seo'
+import { faqPage } from '../lib/schema'
+const steps = [
+  ['Review', 'We look at how your website and business currently appear in Google, and check for technical problems that stop pages being found.'],
+  ['Research', 'We find the searches your customers actually use, by service and by area, and agree which pages should answer them.'],
+  ['Improve', 'We fix technical issues and improve titles, headings, content and internal links, one page at a time.'],
+  ['Local', 'We help your Google Business Profile and website tell the same, accurate story about your services, hours and service areas.'],
+  ['Report', 'Each month you get a plain-English report based on your own Search Console data, with what we did and what comes next.'],
+]
+const crumbs = [{ name: 'SEO services', href: '/seo-services/' }]
+const foundations = ['Clean, semantic page structure', 'Unique titles and descriptions', 'Fast-loading, optimised images', 'Mobile-friendly design', 'XML sitemap and robots.txt', 'Structured data where accurate']
+const schema = [{ '@type': 'Service', name: 'SEO services', serviceType: 'Search engine optimisation', areaServed: { '@type': 'Country', name: 'Singapore' },
+  description: 'Keyword research, on-page and technical SEO, local SEO strategy, Google Search Console setup and monthly reporting for Singapore small businesses.' }, faqPage(seoFaqs)]
+---
+<Base title="SEO services Singapore for small businesses" description="Practical SEO for Singapore small businesses: keyword research, on-page and technical SEO, local SEO, Search Console setup and plain-English monthly reports." breadcrumbs={crumbs} schema={schema}>
+  <PageHero eyebrow="SEO services in Singapore" eyebrowInH1 crumbs={crumbs} title={'Be easier to find on <span class="serif-em text-brand">Google.</span>'}
+    lead="When someone in Singapore searches for what you do, your business should have a fair chance of being found. We improve your website step by step and show you what’s changing every month.">
+    <div class="mt-9 flex flex-wrap gap-3"><a href="/contact/" class="btn-primary">Book an SEO consultation <Icon name="arrow" size={18} /></a></div>
+  </PageHero>
+  <section class="container-wv py-20 sm:py-28" aria-labelledby="sv-h">
+    <h2 id="sv-h" class="h2 max-w-2xl" data-reveal>What our SEO work includes</h2>
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {seoServices.map((s, i) => (
+        <li class="card p-6" data-reveal style={`--d:${(i % 4) * 60}ms`}><span class="font-serif text-3xl text-brand italic">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-3 font-bold">{s.title}</h3><p class="mt-2 text-[0.93rem] leading-relaxed text-muted">{s.text}</p></li>
+      ))}
+    </ul>
+  </section>
+  <section class="bg-night py-20 text-white sm:py-28" aria-labelledby="fd-h">
+    <div class="container-wv grid gap-12 lg:grid-cols-2">
+      <div><p class="eyebrow !text-glow" data-reveal>Included with every website</p><h2 id="fd-h" class="h2 mt-4" data-reveal>SEO foundations from day one.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-white/65" data-reveal>Every Webvora website is built so search engines can understand it. Ongoing SEO work builds on these foundations.</p></div>
+      <ul class="grid gap-3 sm:grid-cols-2">{foundations.map((f) => <li class="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-5 py-4" data-reveal><Icon name="check" size={18} class="text-glow" stroke={2.2} />{f}</li>)}</ul>
+    </div>
+  </section>
+  <section class="container-wv grid gap-12 py-20 sm:py-28 lg:grid-cols-2" aria-labelledby="rep-h">
+    <div><h2 id="rep-h" class="h2" data-reveal>Monthly reports you can actually read.</h2>
+      <p class="lead mt-5" data-reveal>Each month you’ll see how your website appeared in Google Search, using data from your own Google Search Console once it’s connected:</p>
+      <ul class="mt-6 grid gap-2.5 sm:grid-cols-2" data-reveal>{['Impressions', 'Clicks', 'Average position', 'Top search queries', 'Pages indexed', 'Work completed and next steps'].map((m) => <li class="flex gap-2.5"><Icon name="chart" size={18} class="mt-0.5 text-brand" />{m}</li>)}</ul></div>
+    <div class="rounded-[2rem] border border-line bg-white p-8 sm:p-10" data-reveal>
+      <span class="grid h-12 w-12 place-items-center rounded-2xl bg-warn-50 text-warn"><Icon name="shield" size={24} /></span>
+      <h3 class="mt-6 text-xl font-bold">Our honest SEO promise</h3>
+      <p class="mt-3 leading-relaxed text-muted">Nobody controls Google’s rankings, so we never guarantee positions, traffic or a number of customers. What we do promise: careful work based on best practice, clear reporting on real data, and advice on what’s most likely to help your business.</p>
+      <p class="mt-4 leading-relaxed text-muted">Ongoing SEO is quoted separately after a consultation, based on your goals and competition.</p>
+    </div>
+  </section>
+  <section class="bg-white py-20 sm:py-28" aria-labelledby="proc-h">
+    <div class="container-wv">
+      <div class="max-w-2xl"><p class="eyebrow" data-reveal>How we work</p><h2 id="proc-h" class="h2 mt-4" data-reveal>A steady, transparent SEO process.</h2>
+        <p class="lead mt-5" data-reveal>Small-business SEO works best as careful, regular improvement rather than a one-off fix. Here’s what that looks like.</p></div>
+      <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {steps.map(([t, d], i) => <li class="card p-6" data-reveal style={`--d:${i * 60}ms`}><span class="font-serif text-3xl text-brand italic">{String(i + 1).padStart(2, '0')}</span><h3 class="mt-3 font-bold">{t}</h3><p class="mt-2 text-[0.93rem] leading-relaxed text-muted">{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="container-wv grid gap-12 py-20 sm:py-28 lg:grid-cols-2" aria-labelledby="loc-h">
+    <div>
+      <p class="eyebrow" data-reveal>Local SEO</p>
+      <h2 id="loc-h" class="h2 mt-4" data-reveal>Be found by customers near you.</h2>
+      <p class="lead mt-5" data-reveal>Service businesses usually work across Singapore or in particular neighbourhoods. Local SEO helps Google connect your business with nearby searches such as “aircon servicing near me” or “physiotherapy clinic Tampines”.</p>
+    </div>
+    <ul class="space-y-3 self-center" data-reveal>
+      {['A clear page for each main service, written for real customer questions', 'Service areas and opening hours stated consistently', 'An accurate Google Business Profile, owned and verified by your business', 'Encouraging genuine reviews from real customers', 'Fast, mobile-friendly pages that answer the question quickly'].map((t) => <li class="flex gap-3 rounded-2xl border border-line bg-white px-4 py-3.5"><Icon name="pin" size={20} class="mt-0.5 shrink-0 text-brand" />{t}</li>)}
+    </ul>
+  </section>
+  <section class="bg-white py-20 sm:py-28" aria-labelledby="seofaq-h">
+    <div class="container-wv grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <h2 id="seofaq-h" class="h2" data-reveal>SEO questions</h2>
+        <p class="mt-5 text-muted" data-reveal>New to SEO? Read our guide to <a href="/guides/website-design-and-seo/" class="font-semibold text-brand underline underline-offset-4">how website design and SEO work together</a>.</p>
+      </div>
+      <FaqList items={seoFaqs} />
+    </div>
+  </section>
+  <CtaBand title="Find out where your website stands." text="Book a consultation. We’ll look at how your business currently appears in search and what could improve it." />
+</Base>

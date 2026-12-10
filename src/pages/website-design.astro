@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Icon from '../components/Icon.astro'
+import Scaled from '../components/mockups/Scaled.astro'
+import DemoSite from '../components/mockups/DemoSite.astro'
+import CtaBand from '../components/CtaBand.astro'
+import FaqList from '../components/FaqList.astro'
+import { industryNotes, websiteDesignFaqs } from '../data/seo'
+import { faqPage } from '../lib/schema'
+import { careServices, websiteServices, plan } from '../data/site'
+import { demos } from '../data/portfolio'
+const crumbs = [{ name: 'Website design', href: '/website-design/' }]
+const schema = [{ '@type': 'Service', name: 'Website design and development', serviceType: 'Website design', areaServed: { '@type': 'Country', name: 'Singapore' },
+  description: 'Custom, mobile-first websites for Singapore small businesses, with hosting, maintenance and SEO foundations included.' }, faqPage(websiteDesignFaqs)]
+---
+<Base title="Website design Singapore for small businesses" description="Custom, mobile-first website design for Singapore small businesses, with hosting, maintenance, SEO foundations and a business dashboard in one monthly plan." breadcrumbs={crumbs} schema={schema}>
+  <PageHero eyebrow="Website design in Singapore" eyebrowInH1 crumbs={crumbs}
+    title={'A website designed to bring in <span class="serif-em text-brand">real enquiries.</span>'}
+    lead="We design and build fast, mobile-first websites for Singapore small businesses, then host, maintain and improve them for you. Every enquiry and job request from your website goes straight into your own business dashboard.">
+    <div class="mt-9 flex flex-wrap gap-3"><a href="/contact/" class="btn-primary">Discuss your website <Icon name="arrow" size={18} /></a><a href="/portfolio/" class="btn-ghost">See demo projects</a></div>
+  </PageHero>
+
+  <section class="container-wv py-20 sm:py-28" aria-labelledby="inc-h">
+    <div class="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+      <div>
+        <p class="eyebrow" data-reveal>What you get</p>
+        <h2 id="inc-h" class="h2 mt-4" data-reveal>Everything a small business website should do.</h2>
+        <p class="lead mt-5" data-reveal>Customers judge a business by its website within seconds, usually on a phone. We design for that moment: clear services, trust, and an easy way to get in touch.</p>
+      </div>
+      <div class="rounded-[2rem] p-5 sm:p-7" style={`background:${demos[1].palette[2]}`} data-reveal>
+        <Scaled width={1280} class="rounded-2xl shadow-2xl"><DemoSite demo={demos[1]} /></Scaled>
+        <p class="mt-4 text-center text-sm text-muted">Demonstration design for a fictional physiotherapy studio.</p>
+      </div>
+    </div>
+    <ul class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {websiteServices.map((s, i) => (
+        <li class="card p-6" data-reveal style={`--d:${(i % 4) * 60}ms`}>
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand"><Icon name="check" size={18} stroke={2.2} /></span>
+          <h3 class="mt-4 font-bold">{s.title}</h3><p class="mt-2 text-[0.93rem] leading-relaxed text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="bg-night py-20 text-white sm:py-28" aria-labelledby="care-h">
+    <div class="container-wv grid gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow !text-glow" data-reveal>Hosting and maintenance</p>
+        <h2 id="care-h" class="h2 mt-4" data-reveal>We look after it, so you don’t have to.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-white/65" data-reveal>Your website is never “finished and forgotten”. Hosting, updates, monitoring and fixes are part of {plan.name}. Changes are handled as part of ongoing management; we’ll agree what’s included with you upfront rather than promising “unlimited” anything.</p>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {careServices.map((c, i) => (
+          <li class="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-5 py-4" data-reveal style={`--d:${(i % 2) * 70}ms`}><Icon name={['globe', 'wrench', 'gauge', 'wrench', 'layout', 'gauge', 'shield'][i]} size={20} class="text-glow" />{c}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-wv py-20 sm:py-28" aria-labelledby="mob-h">
+    <div class="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="mx-auto flex w-full max-w-md items-end justify-center gap-4" data-reveal>
+        {demos.slice(0, 2).map((d, i) => <div class="w-1/2" style={i ? 'margin-bottom:-2rem' : ''}><Scaled width={390} class="rounded-[2rem] shadow-2xl"><DemoSite demo={d} device="mobile" /></Scaled></div>)}
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal>Mobile first</p>
+        <h2 id="mob-h" class="h2 mt-4" data-reveal>Designed for the phone in your customer’s hand.</h2>
+        <p class="lead mt-5" data-reveal>Large tap targets, readable text, fast-loading images and a one-tap way to call, message or request a job. Then we make sure it looks just as good on a desktop.</p>
+        <a href="/seo-services/" class="link-arrow mt-7">How we build SEO in from the start <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+  <section class="bg-white py-20 sm:py-28" aria-labelledby="ind-h">
+    <div class="container-wv">
+      <div class="max-w-2xl">
+        <p class="eyebrow" data-reveal>Industries</p>
+        <h2 id="ind-h" class="h2 mt-4" data-reveal>Website design for Singapore service businesses.</h2>
+        <p class="lead mt-5" data-reveal>We focus on businesses that win work through enquiries, quotes and appointments. Each industry needs its website to do slightly different things.</p>
+      </div>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {industryNotes.map((n, i) => (
+          <li class="card p-6" data-reveal style={`--d:${(i % 3) * 60}ms`}><h3 class="font-bold">Websites for {n.name.toLowerCase()} businesses</h3><p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{n.text}</p></li>
+        ))}
+      </ul>
+      <p class="mt-8 text-muted" data-reveal>See how this works in practice in our <a href="/portfolio/" class="font-semibold text-brand underline underline-offset-4">demonstration projects</a> for fictional flooring, physiotherapy and cleaning businesses.</p>
+    </div>
+  </section>
+
+  <section class="container-wv py-20 sm:py-28" aria-labelledby="cmp-h">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="eyebrow" data-reveal>Your options</p>
+        <h2 id="cmp-h" class="h2 mt-4" data-reveal>Professional website design or a DIY builder?</h2>
+        <p class="lead mt-5" data-reveal>Website builders can be a sensible start. The difference is who does the work, and what happens after launch.</p>
+        <a href="/guides/website-cost-singapore/" class="link-arrow mt-7" data-reveal>Read: how much a business website costs in Singapore <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="overflow-x-auto rounded-3xl border border-line bg-white" tabindex="0" role="region" aria-label="Website builder and Webvora comparison table" data-reveal>
+        <table class="w-full min-w-[32rem] text-left text-[0.95rem]">
+          <caption class="sr-only">Comparison of a DIY website builder with a Webvora website</caption>
+          <thead><tr class="border-b border-line"><th scope="col" class="p-5 font-semibold text-muted"></th><th scope="col" class="p-5 font-semibold">DIY website builder</th><th scope="col" class="p-5 font-semibold text-brand">Webvora</th></tr></thead>
+          <tbody class="divide-y divide-line">
+            {[
+              ['Design', 'You choose and adapt a template', 'Designed for your business and brand'],
+              ['Content', 'You write every page', 'Service content written with you'],
+              ['SEO set-up', 'Up to you', 'SEO foundations built in'],
+              ['Hosting and updates', 'Your responsibility', 'Hosted and maintained by us'],
+              ['Enquiries', 'Usually sent to an inbox', 'Tracked in your own dashboard'],
+              ['Bookings and customers', 'Separate apps or add-ons', 'Included in the same login'],
+            ].map(([k, a, b]) => <tr><th scope="row" class="p-5 font-semibold">{k}</th><td class="p-5 text-muted">{a}</td><td class="p-5">{b}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-20 sm:py-28" aria-labelledby="wdfaq-h">
+    <div class="container-wv grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <h2 id="wdfaq-h" class="h2" data-reveal>Website design questions</h2>
+        <p class="mt-5 text-muted" data-reveal>More answers on our <a href="/faq/" class="font-semibold text-brand underline underline-offset-4">FAQ page</a>, or see <a href="/how-it-works/" class="font-semibold text-brand underline underline-offset-4">how a project works</a> from consultation to launch.</p>
+      </div>
+      <FaqList items={websiteDesignFaqs} />
+    </div>
+  </section>
+  <CtaBand title="Let’s plan your new website." text={`Book a free consultation. We’ll talk through your services, your customers and what your website needs to do, and explain what ${plan.name} includes for ${plan.pricePerPeriod}.`} />
+</Base>

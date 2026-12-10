@@ -1,0 +1,33 @@
+---
+/** The 24/7 job request form as a customer sees it on a phone (fictional demo business). 390px wide. */
+import { Image } from 'astro:assets'
+import floor from '../../assets/renders/floor-detail.jpg'
+interface Props { frame?: boolean }
+const { frame = true } = Astro.props
+---
+<div class:list={[frame && 'rounded-[52px] bg-[#16181d] p-3 shadow-[0_40px_80px_-30px_rgba(13,19,34,.55)] ring-1 ring-white/10']} style="width:414px" aria-hidden="true">
+  <div data-phone-screen class="relative overflow-hidden rounded-[40px] bg-[#f7f5f0] text-[13px] text-[#1f1a16]" style="width:390px;height:800px">
+    <div class="flex h-11 items-center justify-between px-7 pt-1 text-[13px] font-semibold"><span>9:41</span><span class="h-6 w-24 rounded-full bg-black"></span><span>●●●</span></div>
+    <div class="bg-[#2b211a] px-6 pt-4 pb-6 text-white">
+      <p class="text-[11px] tracking-[0.18em] text-[#e2c39d] uppercase">Request a service</p>
+      <p class="mt-1 text-[24px] font-bold tracking-tight">Timberlane Flooring Co.</p>
+      <p class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[11.5px]"><span class="h-1.5 w-1.5 rounded-full bg-[#f5b85c]"></span>Closed now · requests still accepted</p>
+    </div>
+    <div class="space-y-3.5 px-5 py-5">
+      <div class="h-1.5 rounded-full bg-[#e7e1d8]"><div class="h-1.5 w-3/4 rounded-full bg-[#2b211a]"></div></div>
+      <div><p class="font-semibold">Full name</p><p class="mt-1.5 rounded-xl border border-black/10 bg-white px-3.5 py-3">Jia Hui Wong</p></div>
+      <div><p class="font-semibold">Service needed</p><p class="mt-1.5 flex justify-between rounded-xl border border-black/10 bg-white px-3.5 py-3">Vinyl flooring <span class="opacity-40">⌄</span></p></div>
+      <div><p class="font-semibold">Describe the job</p><p class="mt-1.5 h-[86px] rounded-xl border-2 border-[#c79a63] bg-white px-3.5 py-3 leading-snug">Bedroom floor lifting near the window. Looking to replace with vinyl, around 12 m².</p></div>
+      <div><p class="font-semibold">Photos <span class="font-normal opacity-50">(up to 5)</span></p>
+        <div class="mt-1.5 flex gap-2">
+          <Image src={floor} alt="" width={160} class="h-[72px] w-[72px] rounded-xl object-cover" />
+          <Image src={floor} alt="" width={160} class="h-[72px] w-[72px] rounded-xl object-cover object-left" />
+          <span class="grid h-[72px] w-[72px] place-items-center rounded-xl border-2 border-dashed border-black/15 text-[22px] opacity-40">+</span>
+        </div>
+      </div>
+      <div><p class="font-semibold">Preferred time</p><div class="mt-1.5 grid grid-cols-3 gap-2 text-center"><span class="rounded-xl bg-[#2b211a] py-2.5 font-semibold text-white">Morning</span><span class="rounded-xl border border-black/10 bg-white py-2.5">Afternoon</span><span class="rounded-xl border border-black/10 bg-white py-2.5">Evening</span></div></div>
+      <p class="rounded-xl bg-[#f1e6d6] p-3 text-[11.5px] leading-snug">Sending a request doesn’t confirm an appointment. We’ll contact you to agree a time.</p>
+      <p class="rounded-full bg-[#2b211a] py-3.5 text-center text-[14px] font-semibold text-white">Send request</p>
+    </div>
+  </div>
+</div>

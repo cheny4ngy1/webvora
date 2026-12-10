@@ -1,0 +1,96 @@
+---
+import '../styles/global.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { company } from '../data/site'
+import { absUrl, stripBase } from '../lib/paths'
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string
+  description: string
+  /** Structured data objects for this page (JSON-LD). */
+  schema?: Record<string, unknown>[]
+  breadcrumbs?: Crumb[]
+  noindex?: boolean
+  ogImage?: string
+  /** Open Graph type: 'website' (default) or 'article' for guides. */
+  ogType?: 'website' | 'article'
+}
+const { title, description, schema = [], breadcrumbs, noindex = false, ogImage = '/og-webvora.jpg', ogType = 'website' } = Astro.props
+const site = Astro.site
+const fullTitle = title.includes('Webvora') ? title : `${title} | Webvora`
+// No canonical on noindex pages (the 404 page): it has no address of its own.
+const canonical = site && !noindex ? absUrl(stripBase(Astro.url.pathname), site) : null
+const abs = (p: string) => absUrl(p, site)
+
+const orgId = site ? abs('/#organization') : '#organization'
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization', '@id': orgId, name: company.name, description: company.description,
+    ...(site ? { url: abs('/'), logo: abs('/icon-512.png') } : {}),
+    areaServed: { '@type': 'Country', name: 'Singapore' },
+    address: { '@type': 'PostalAddress', addressCountry: 'SG' },
+    ...(company.email ? { email: company.email } : {}),
+    ...(company.phone ? { telephone: company.phone } : {}),
+  },
+  ...(breadcrumbs?.length ? [{
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', href: '/' }, ...breadcrumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(site ? { item: abs(c.href) } : {}) })),
+  }] : []),
+  ...schema,
+]
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+---
+<!doctype html>
+<html lang="en-SG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0d1322" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Webvora" />
+    <meta property="og:locale" content="en_SG" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={abs(ogImage)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Webvora: website design and a business management dashboard for Singapore small businesses" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={abs(ogImage)} />
+    <script type="application/ld+json" set:html={jsonLd} />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('reveal-ready')
+    </script>
+  </head>
+  <body class="min-h-dvh">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]')
+      if (document.documentElement.classList.contains('reveal-ready')) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) }
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+        els.forEach((el) => io.observe(el))
+      }
+    </script>
+  </body>
+</html>

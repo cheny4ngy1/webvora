@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+scripts/.preview/
+scripts/.capture/
+.env
+.env.*
+!.env.example

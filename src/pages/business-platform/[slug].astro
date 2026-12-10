@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import Icon from '../../components/Icon.astro'
+import StatusBadge from '../../components/StatusBadge.astro'
+import Scaled from '../../components/mockups/Scaled.astro'
+import Dashboard, { type View } from '../../components/mockups/Dashboard.astro'
+import PhoneJobForm from '../../components/mockups/PhoneJobForm.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import { features, plan, type Feature } from '../../data/site'
+import { relatedFeatures } from '../../data/seo'
+
+export function getStaticPaths() {
+  return features.map((f, i) => ({ params: { slug: f.slug }, props: { feature: f, prev: features[(i + features.length - 1) % features.length], next: features[(i + 1) % features.length] } }))
+}
+interface Props { feature: Feature; prev: Feature; next: Feature }
+const { feature: f, prev, next } = Astro.props
+const views: Record<string, View> = {
+  'business-overview': 'overview', 'customer-management': 'customers', 'enquiry-management': 'enquiries', 'booking-management': 'bookings', 'review-management': 'reviews',
+  'notifications-automation': 'bookings', 'business-assistant': 'overview', 'business-analytics': 'analytics', 'customer-follow-ups': 'enquiries', 'job-capture': 'jobs',
+}
+const related = (relatedFeatures[f.slug] ?? []).map((s) => features.find((x) => x.slug === s)!).filter(Boolean)
+const crumbs = [{ name: 'Business platform', href: '/business-platform/' }, { name: f.name, href: `/business-platform/${f.slug}/` }]
+---
+<Base title={f.title} description={f.description} breadcrumbs={crumbs}>
+  <PageHero eyebrow="Platform feature" crumbs={crumbs} title={f.name} lead={f.short}>
+    <div class="mt-7" data-reveal><StatusBadge status={f.status} size="md" /></div>
+  </PageHero>
+  <section class="container-wv grid gap-14 py-20 sm:py-24 lg:grid-cols-[1fr_1.25fr]">
+    <div>
+      <h2 class="text-2xl font-bold" data-reveal>How it works</h2>
+      <p class="mt-4 text-lg leading-relaxed text-ink-2" data-reveal>{f.intro}</p>
+      <ul class="mt-8 space-y-3" data-reveal>
+        {f.points.map((p) => <li class="flex gap-3 rounded-2xl border border-line bg-white px-4 py-3.5"><Icon name="check" size={20} class="mt-0.5 shrink-0 text-brand" stroke={2.2} />{p}</li>)}
+      </ul>
+      {f.note && (
+        <div class="mt-6 flex gap-3 rounded-2xl bg-warn-50 p-4 text-[0.95rem] text-[#6b4300]" data-reveal>
+          <Icon name="plug" size={20} class="mt-0.5 shrink-0" /><p><strong class="font-semibold">Good to know:</strong> {f.note}</p>
+        </div>
+      )}
+      <div class="mt-8 rounded-3xl bg-night p-6 text-white" data-reveal><p class="text-sm font-semibold text-glow">How it helps</p><p class="mt-2 text-lg">{f.helps}</p></div>
+    </div>
+    <figure class="m-0" data-reveal style="--d:120ms">
+      {f.slug === 'job-capture' ? (
+        <div class="grid grid-cols-[0.42fr_1fr] items-end gap-4">
+          <Scaled width={414}><PhoneJobForm /></Scaled>
+          <Scaled class="rounded-xl shadow-2xl"><Dashboard view="jobs" /></Scaled>
+        </div>
+      ) : (
+        <Scaled class="rounded-2xl shadow-[0_40px_80px_-30px_rgba(13,19,34,0.45)]"><Dashboard view={views[f.slug]} /></Scaled>
+      )}
+      <figcaption class="mt-4 text-sm text-muted">Illustration of the {f.name.toLowerCase()} screen with demo data for a fictional business.</figcaption>
+    </figure>
+  </section>
+  <section class="container-wv pb-16" aria-labelledby="rel-h">
+    <div class="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div>
+        <h2 id="rel-h" class="text-2xl font-bold" data-reveal>Works well with</h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+          {related.map((r, i) => (
+            <li data-reveal style={`--d:${i * 60}ms`}><a href={`/business-platform/${r.slug}/`} class="card block h-full p-5 transition hover:border-brand/40">
+              <span class="font-bold">{r.name}</span><span class="mt-2 block text-[0.93rem] leading-relaxed text-muted">{r.short}</span></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-line bg-white p-6" data-reveal>
+        <h2 class="text-lg font-bold">Included in {plan.name}</h2>
+        <p class="mt-2 leading-relaxed text-muted">{f.name} is part of the business dashboard that comes with every Webvora website, for {plan.pricePerPeriod} per business.</p>
+        <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><a href="/pricing/" class="link-arrow">See pricing <Icon name="arrow" size={16} /></a><a href="/website-design/" class="link-arrow">Website design <Icon name="arrow" size={16} /></a></div>
+      </div>
+    </div>
+  </section>
+  <nav aria-label="More platform features" class="container-wv grid gap-4 pb-6 sm:grid-cols-2">
+    <a href={`/business-platform/${prev.slug}/`} class="card p-6 transition hover:border-brand/40"><p class="text-sm text-muted">Previous feature</p><p class="mt-1 font-bold">← {prev.name}</p></a>
+    <a href={`/business-platform/${next.slug}/`} class="card p-6 text-right transition hover:border-brand/40"><p class="text-sm text-muted">Next feature</p><p class="mt-1 font-bold">{next.name} →</p></a>
+  </nav>
+  <div class="container-wv pt-6"><a href="/business-platform/" class="link-arrow">All platform features <Icon name="arrow" size={16} /></a></div>
+  <CtaBand />
+</Base>

@@ -1,0 +1,18 @@
+---
+/** Shows a fixed-width design (e.g. the 1180px dashboard mock-up) scaled down to fit its container. */
+interface Props { width?: number; class?: string }
+const { width = 1180, class: cls = '' } = Astro.props
+---
+<div class:list={['scaled relative w-full overflow-hidden', cls]} data-w={width} style={`--s:${1 / 3};contain:inline-size;`}>
+  <div class="scaled-inner origin-top-left" style={`width:${width}px;transform:scale(var(--s))`}><slot /></div>
+</div>
+<script>
+  const fit = (el: HTMLElement) => {
+    const inner = el.firstElementChild as HTMLElement
+    const s = el.clientWidth / Number(el.dataset.w)
+    el.style.setProperty('--s', String(s))
+    el.style.height = `${inner.offsetHeight * s}px`
+  }
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target as HTMLElement)))
+  document.querySelectorAll<HTMLElement>('.scaled').forEach((el) => { fit(el); ro.observe(el) })
+</script>

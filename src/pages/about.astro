@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Icon from '../components/Icon.astro'
+import CtaBand from '../components/CtaBand.astro'
+import floor from '../assets/renders/floor.jpg'
+import { company, industries, plan } from '../data/site'
+const crumbs = [{ name: 'About', href: '/about/' }]
+const values = [
+  ['spark', 'Clear over clever', 'Plain English, honest labels and no jargon. If something isn’t ready yet, we say so.'],
+  ['shield', 'Your data, protected', 'Every business has its own private dashboard, with security rules enforced in the database, not just on screen.'],
+  ['wrench', 'Looked after, long term', 'A website is never finished. We host, maintain and improve it as your business grows.'],
+  ['users', 'Built for small teams', 'Tools designed for owners and small teams who are busy doing the actual work.'],
+]
+---
+<Base title="About Webvora: a Singapore website and software company" description="Webvora is a Singapore company building websites and simple business tools for small businesses: one platform for your online presence and daily operations." breadcrumbs={crumbs}>
+  <PageHero eyebrow="About Webvora" crumbs={crumbs} title={'Small businesses deserve <span class="serif-em text-brand">better tools.</span>'}
+    lead={`Webvora is a ${company.location}-based company that designs websites and builds the business tools behind them, so owners can win work online and run their day from one place.`} />
+  <section class="container-wv grid items-center gap-14 py-20 sm:py-28 lg:grid-cols-2">
+    <div class="prose-wv">
+      <h2 class="!mt-0 !text-3xl" data-reveal>Why we started Webvora</h2>
+      <p data-reveal>Many small businesses in Singapore have a website that looks fine but does little. Enquiries arrive in a crowded inbox, bookings live in a diary or a chat app, and follow-ups depend on someone remembering.</p>
+      <p data-reveal>We built Webvora to close that gap. Your website brings in enquiries and job requests, and your dashboard turns them into customers, bookings and reviews, in one place that’s private to your business.</p>
+      <p data-reveal>We work with businesses such as {industries.slice(0, 5).join(', ').toLowerCase()} services, and others that depend on enquiries and appointments.</p>
+    </div>
+    <div class="relative" data-reveal>
+      <Image src={floor} alt="A bright, sunlit room with new timber flooring, a demonstration image from a fictional flooring project" widths={[600, 900, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-2xl" />
+      <p class="absolute -bottom-6 left-6 rounded-2xl bg-white px-5 py-3 text-sm font-semibold shadow-xl">Based in {company.location}</p>
+    </div>
+  </section>
+  <section class="bg-white py-20 sm:py-28" aria-labelledby="v-h">
+    <div class="container-wv"><h2 id="v-h" class="h2" data-reveal>How we work</h2>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map(([icon, t, d], i) => <li class="card p-7" data-reveal style={`--d:${i * 70}ms`}><span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-50 text-brand"><Icon name={icon} size={22} /></span><h3 class="mt-5 text-lg font-bold">{t}</h3><p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{d}</p></li>)}
+      </ul></div>
+  </section>
+  <section class="container-wv grid gap-12 py-20 sm:py-28 lg:grid-cols-2" aria-labelledby="hon-h">
+    <div class="prose-wv">
+      <h2 id="hon-h" class="!mt-0 !text-3xl" data-reveal>What you can expect from us</h2>
+      <p data-reveal>We’d rather show you than tell you. That’s why our <a href="/portfolio/">portfolio</a> is made of clearly labelled demonstration projects for fictional businesses, and why the <a href="/dashboard-showcase/">dashboard tour</a> uses demo data.</p>
+      <p data-reveal>We label every platform feature honestly as available, needing a connected provider, or in development. We don’t promise guaranteed Google rankings, and our pricing is one plan at {plan.pricePerPeriod}, with any one-time costs and agreement terms confirmed in writing before work starts.</p>
+    </div>
+    <div class="grid gap-4 self-center sm:grid-cols-2" data-reveal>
+      {[['Website design', '/website-design/', 'Custom, mobile-first websites for service businesses.'], ['Business platform', '/business-platform/', 'Your private dashboard for enquiries and bookings.'], ['SEO services', '/seo-services/', 'Practical SEO with honest monthly reporting.'], ['How it works', '/how-it-works/', 'Five clear steps from consultation to launch.']].map(([t, h, d]) => (
+        <a href={h} class="card block p-6 transition hover:border-brand/40"><span class="font-bold">{t}</span><span class="mt-2 block text-[0.93rem] leading-relaxed text-muted">{d}</span></a>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Let’s talk about your business." />
+</Base>

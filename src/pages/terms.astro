@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import { company, plan } from '../data/site'
+const crumbs = [{ name: 'Terms of service', href: '/terms/' }]
+const who = company.legalName ?? company.name
+---
+<Base title="Terms of service" description="Terms for using the Webvora website and an overview of how Webvora’s website and dashboard services are provided." breadcrumbs={crumbs}>
+  <PageHero eyebrow="Legal" crumbs={crumbs} title="Terms of service" lead={`Last updated ${company.legalUpdated}. These terms cover your use of this website and give an overview of our services.`} />
+  <article class="container-wv py-16 sm:py-20"><div class="prose-wv">
+    <h2>1. Using this website</h2>
+    <p>This website is operated by {who}. By using it, you agree to these terms. Please use it lawfully and do not attempt to disrupt it, gain unauthorised access to it, or submit false or harmful information through its forms.</p>
+    <h2>2. Information on this website</h2>
+    <p>We aim to keep information on this website accurate and up to date, but it is provided for general information and may change. Features of our platform are labelled as available, needing a connected provider, or in development; their availability may change as the platform evolves.</p>
+    <h2>3. Demonstration content</h2>
+    <p>Portfolio projects and dashboard screens on this website are demonstrations created for fictional businesses. They do not represent real clients, and any resemblance of names or details to real businesses or people is coincidental.</p>
+    <h2>4. Our services</h2>
+    <p>{plan.name} is offered at {plan.pricePerPeriod} per business. The specific terms of your service, including any one-time costs, the length of your agreement, what ongoing changes are included, cancellation and any refunds, are set out in your written service agreement with us before work begins. If anything in that agreement differs from this page, the agreement applies.</p>
+    <h2>5. SEO</h2>
+    <p>Search engines decide their own rankings. We do not guarantee any search ranking, traffic level or number of enquiries.</p>
+    <h2>6. Third-party services</h2>
+    <p>Some features (such as email or SMS delivery, WhatsApp messaging and domain registration) depend on third-party providers, which have their own terms and charges. We will tell you when a feature needs one.</p>
+    <h2>7. Intellectual property</h2>
+    <p>The content and design of this website belong to {who} unless stated otherwise. Ownership of your own business content and data is covered in your service agreement; your business information and customer records remain yours.</p>
+    <h2>8. Liability</h2>
+    <p>To the extent permitted by law, we are not liable for any loss arising from use of this website or reliance on its general information. Nothing in these terms limits liability that cannot be limited under Singapore law.</p>
+    <h2>9. Governing law</h2>
+    <p>These terms are governed by the laws of Singapore.</p>
+    <h2>10. Contact</h2>
+    <p>Questions about these terms? Please use our <a href="/contact/">contact page</a>.</p>
+  </div></article>
+</Base>

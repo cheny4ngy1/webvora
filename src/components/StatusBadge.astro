@@ -1,0 +1,10 @@
+---
+import { STATUS_LABEL, type FeatureStatus } from '../data/site'
+interface Props { status: FeatureStatus; size?: 'sm' | 'md' }
+const { status, size = 'sm' } = Astro.props
+const tone = { available: 'bg-ok-50 text-ok ring-ok/20', provider: 'bg-warn-50 text-warn ring-warn/25', development: 'bg-info-50 text-info ring-info/20' }[status]
+const dot = { available: 'bg-ok', provider: 'bg-warn', development: 'bg-info' }[status]
+---
+<span class:list={['inline-flex items-center gap-1.5 rounded-full font-semibold ring-1 ring-inset', tone, size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm']}>
+  <span class:list={['h-1.5 w-1.5 rounded-full', dot]} aria-hidden="true"></span>{STATUS_LABEL[status]}
+</span>

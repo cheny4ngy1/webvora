@@ -1,0 +1,57 @@
+---
+/** Tabbed dashboard tour: one tab per view, keyboard accessible (arrow keys), all views pre-rendered. */
+import Dashboard, { type View } from './Dashboard.astro'
+import Scaled from './Scaled.astro'
+interface Props { idPrefix?: string }
+const { idPrefix = 'tour' } = Astro.props
+const tabs: [View, string, string][] = [
+  ['overview', 'Overview', 'The overview: today’s schedule, key numbers and the items that need attention.'],
+  ['enquiries', 'Enquiries', 'Enquiries arranged by status, from new to won or closed.'],
+  ['jobs', 'Job capture', 'A job request with customer photos, received outside business hours.'],
+  ['customers', 'Customers', 'The customer list with one customer’s history and a private team note.'],
+  ['bookings', 'Bookings', 'A week of bookings showing confirmed and pending appointments.'],
+  ['reviews', 'Reviews', 'Review requests with their statuses, average rating and response rate.'],
+  ['analytics', 'Analytics', 'Analytics comparing bookings with the previous period, and top services.'],
+]
+---
+<div class="showcase" data-showcase>
+  <div role="tablist" aria-label="Dashboard views" class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
+    {tabs.map(([id, label], i) => (
+      <button role="tab" type="button" id={`${idPrefix}-tab-${id}`} aria-controls={`${idPrefix}-panel-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+        class="shrink-0 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-semibold text-ink-2 transition hover:border-ink/30 aria-selected:border-ink aria-selected:bg-ink aria-selected:text-white">{label}</button>
+    ))}
+  </div>
+  <div class="relative mt-8">
+    <div aria-hidden="true" class="absolute inset-x-[8%] -bottom-6 h-24 rounded-[50%] bg-brand/25 blur-3xl"></div>
+    {tabs.map(([id, , desc], i) => (
+      <figure role="tabpanel" id={`${idPrefix}-panel-${id}`} aria-labelledby={`${idPrefix}-tab-${id}`} hidden={i !== 0} class="relative m-0">
+        <Scaled class="rounded-[14px] shadow-[0_40px_80px_-30px_rgba(13,19,34,0.45)] sm:rounded-[18px]"><Dashboard view={id} /></Scaled>
+        <figcaption class="relative mt-5 text-center text-sm text-ink-2">{desc} <span class="whitespace-nowrap">Demo data, fictional business.</span></figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')]
+    const select = (t: HTMLButtonElement, focus = false) => {
+      for (const x of tabs) {
+        const on = x === t
+        x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1
+        const panel = document.getElementById(x.getAttribute('aria-controls')!)!
+        panel.hidden = !on
+        if (on) panel.querySelectorAll<HTMLElement>('.scaled').forEach((s) => s.dispatchEvent(new Event('refit')))
+      }
+      if (focus) t.focus()
+      window.dispatchEvent(new Event('resize'))
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t))
+      t.addEventListener('keydown', (e) => {
+        const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null
+        if (n === null) return
+        e.preventDefault(); select(tabs[(n + tabs.length) % tabs.length], true)
+      })
+    })
+  })
+</script>

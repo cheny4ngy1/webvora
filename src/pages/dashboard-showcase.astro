@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Icon from '../components/Icon.astro'
+import Showcase from '../components/mockups/Showcase.astro'
+import Scaled from '../components/mockups/Scaled.astro'
+import PhoneJobForm from '../components/mockups/PhoneJobForm.astro'
+import CtaBand from '../components/CtaBand.astro'
+const crumbs = [{ name: 'Dashboard tour', href: '/dashboard-showcase/' }]
+const steps = [
+  ['A customer finds you', 'They land on your website from Google or a recommendation and send an enquiry or a job request with photos.'],
+  ['It arrives in your dashboard', 'The request appears instantly, flagged if it came in outside your opening hours.'],
+  ['You reply and book', 'Convert the request into a customer and a booking in a couple of clicks, with no retyping.'],
+  ['You follow up', 'Reminders, follow-ups and review requests are prepared for you, so nothing is forgotten.'],
+]
+---
+<Base title="Dashboard tour: see the Webvora platform" description="Take a tour of the Webvora dashboard: business overview, customers, enquiries, bookings, reviews, analytics and 24/7 job capture, shown with demo data." breadcrumbs={crumbs}>
+  <PageHero eyebrow="Dashboard tour" crumbs={crumbs}
+    title={'Your business, <span class="serif-em text-brand">at a glance.</span>'}
+    lead="Explore the screens you’ll use every day. Everything here is demo data for a fictional flooring company; no real customer information is shown." />
+  <section class="container-wv py-16 sm:py-20" aria-label="Dashboard screens"><Showcase idPrefix="tour" /></section>
+
+  <section class="bg-white py-20 sm:py-28" aria-labelledby="flow-h">
+    <div class="container-wv grid items-center gap-14 lg:grid-cols-[1fr_0.8fr]">
+      <div>
+        <p class="eyebrow" data-reveal>How it fits together</p>
+        <h2 id="flow-h" class="h2 mt-4" data-reveal>From website visit to booked job.</h2>
+        <ol class="mt-10 space-y-6">
+          {steps.map(([t, d], i) => (
+            <li class="flex gap-5" data-reveal style={`--d:${i * 80}ms`}>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink font-bold text-white">{i + 1}</span>
+              <div><h3 class="text-lg font-bold">{t}</h3><p class="mt-1 text-muted">{d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <figure class="mx-auto w-full max-w-[340px]" data-reveal>
+        <Scaled width={414}><PhoneJobForm /></Scaled>
+        <figcaption class="mt-4 text-center text-sm text-muted">The job request form on a phone (fictional demo business).</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="container-wv pt-16 text-center"><a href="/business-platform/" class="link-arrow">Read about each feature <Icon name="arrow" size={16} /></a></section>
+  <CtaBand title="Want to see it with your own services?" text="Book a consultation and we’ll walk you through the dashboard and how it would work for your business." />
+</Base>

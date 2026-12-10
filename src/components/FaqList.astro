@@ -1,0 +1,19 @@
+---
+import { faqs } from '../data/site'
+interface Props { limit?: number; items?: { q: string; a: string }[] }
+const { limit, items = faqs } = Astro.props
+const list = limit ? items.slice(0, limit) : items
+---
+<div class="divide-y divide-line rounded-3xl border border-line bg-white">
+  {list.map((f) => (
+    <details class="group px-6 py-1 sm:px-8 [&_summary::-webkit-details-marker]:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-[1.05rem] font-semibold">
+        {f.q}
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sand transition group-open:rotate-45 group-open:bg-ink group-open:text-white" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+        </span>
+      </summary>
+      <p class="pb-6 leading-relaxed text-muted">{f.a}</p>
+    </details>
+  ))}
+</div>

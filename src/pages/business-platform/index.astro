@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHero from '../../components/PageHero.astro'
+import Icon from '../../components/Icon.astro'
+import FeatureGrid from '../../components/FeatureGrid.astro'
+import StatusBadge from '../../components/StatusBadge.astro'
+import Scaled from '../../components/mockups/Scaled.astro'
+import Dashboard from '../../components/mockups/Dashboard.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import FaqList from '../../components/FaqList.astro'
+import { features, inDevelopment, providerIntegrations } from '../../data/site'
+import { platformFaqs } from '../../data/seo'
+import { faqPage } from '../../lib/schema'
+const crumbs = [{ name: 'Business platform', href: '/business-platform/' }]
+const schema = [{ '@type': 'SoftwareApplication', name: 'Webvora business dashboard', applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser',
+  description: 'A private dashboard for small businesses to manage customers, enquiries, bookings, reviews, follow-ups, job requests and analytics.',
+  featureList: features.filter((f) => f.status === 'available').map((f) => f.name) }, faqPage(platformFaqs)]
+---
+<Base title="Business management software for Singapore SMEs" description="Business management software for Singapore SMEs: customers, enquiries, bookings, reviews, follow-ups, 24/7 job requests and analytics in one private dashboard." breadcrumbs={crumbs} schema={schema}>
+  <PageHero eyebrow="Business management software" eyebrowInH1 crumbs={crumbs}
+    title={'Run your day from <span class="serif-em text-brand">one private dashboard.</span>'}
+    lead="Every Webvora client gets their own secure login and an isolated dashboard. Your website’s enquiries and job requests flow straight in, alongside your customers, bookings and reviews.">
+    <div class="mt-9 flex flex-wrap gap-3"><a href="/dashboard-showcase/" class="btn-primary">Take the dashboard tour <Icon name="arrow" size={18} /></a><a href="/contact/" class="btn-ghost">Ask for a live demo</a></div>
+  </PageHero>
+  <section class="container-wv -mt-4 pb-6 sm:-mt-2" aria-label="Dashboard preview">
+    <figure class="relative" data-reveal>
+      <Scaled class="rounded-2xl shadow-[0_50px_100px_-40px_rgba(13,19,34,0.55)]"><Dashboard view="overview" /></Scaled>
+      <figcaption class="mt-4 text-center text-sm text-muted">The overview screen, with demo data for a fictional business.</figcaption>
+    </figure>
+  </section>
+
+  <section class="container-wv py-20 sm:py-28" aria-labelledby="f-h">
+    <div class="max-w-2xl"><p class="eyebrow" data-reveal>Features</p><h2 id="f-h" class="h2 mt-4" data-reveal>What’s inside</h2>
+      <p class="lead mt-5" data-reveal>Select any feature to see how it works and what it can and can’t do today.</p></div>
+    <div class="mt-12"><FeatureGrid /></div>
+  </section>
+
+  <section class="bg-white py-20 sm:py-28" aria-labelledby="st-h">
+    <div class="container-wv">
+      <div class="max-w-2xl"><p class="eyebrow" data-reveal>Honest status</p><h2 id="st-h" class="h2 mt-4" data-reveal>What’s ready, what needs connecting, what’s coming.</h2>
+        <p class="lead mt-5" data-reveal>We’d rather you knew exactly what you’re getting. Here’s how each part of the platform stands today.</p></div>
+      <div class="mt-12 grid gap-5 lg:grid-cols-3">
+        <div class="card p-7" data-reveal><StatusBadge status="available" size="md" /><h3 class="mt-5 text-lg font-bold">Available now</h3>
+          <p class="mt-2 text-muted">Overview, customers, enquiries, bookings, review tracking, the business assistant, analytics, follow-up tracking and 24/7 job capture work inside your dashboard today.</p></div>
+        <div class="card p-7" data-reveal style="--d:80ms"><StatusBadge status="provider" size="md" /><h3 class="mt-5 text-lg font-bold">Needs a connected provider</h3>
+          <ul class="mt-3 space-y-3">{providerIntegrations.map((p) => <li><p class="font-semibold">{p.name}</p><p class="text-sm text-muted">{p.text}</p></li>)}</ul></div>
+        <div class="card p-7" data-reveal style="--d:160ms"><StatusBadge status="development" size="md" /><h3 class="mt-5 text-lg font-bold">In development</h3>
+          <ul class="mt-3 space-y-3">{inDevelopment.map((p) => <li><p class="font-semibold">{p.name}</p><p class="text-sm text-muted">{p.text}</p></li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-wv py-20 sm:py-28" aria-labelledby="sec-h">
+    <div class="grid gap-10 rounded-[2rem] border border-line bg-white p-8 sm:p-12 lg:grid-cols-[auto_1fr] lg:items-center">
+      <span class="grid h-16 w-16 place-items-center rounded-3xl bg-ink text-white"><Icon name="lock" size={30} /></span>
+      <div><h2 id="sec-h" class="text-2xl font-bold sm:text-3xl" data-reveal>Your data stays with your business.</h2>
+        <p class="mt-3 max-w-3xl leading-relaxed text-muted" data-reveal>Each business has its own login and its own records. Security rules in the database itself restrict every request to the signed-in user’s business, so one client can never see another client’s customers, enquiries or bookings. Owners, admins and staff have different permissions.</p></div>
+    </div>
+  </section>
+  <section class="container-wv py-20 sm:py-28" aria-labelledby="why-h">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow" data-reveal>Why one platform</p>
+        <h2 id="why-h" class="h2 mt-4" data-reveal>Fewer apps, fewer missed enquiries.</h2>
+        <p class="lead mt-5" data-reveal>Many small businesses run on a mix of chat apps, a diary, spreadsheets and an email inbox. Information gets copied between them, and enquiries slip through the gaps.</p>
+        <p class="mt-5 leading-relaxed text-muted" data-reveal>Because your Webvora website and dashboard are built together, an enquiry or job request from your website arrives in the dashboard with its details attached, ready to turn into a customer record and a booking. See how it fits together in the <a href="/dashboard-showcase/" class="font-semibold text-brand underline underline-offset-4">dashboard tour</a>, or how the website side works on our <a href="/website-design/" class="font-semibold text-brand underline underline-offset-4">website design</a> page.</p>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold" data-reveal>Platform questions</h2>
+        <div class="mt-6"><FaqList items={platformFaqs} /></div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

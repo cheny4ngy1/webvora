@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from '../components/PageHero.astro'
+import Icon from '../components/Icon.astro'
+import PricingCard from '../components/PricingCard.astro'
+import StatusBadge from '../components/StatusBadge.astro'
+import FaqList from '../components/FaqList.astro'
+import CtaBand from '../components/CtaBand.astro'
+import { planOffer } from '../lib/schema'
+import { features, plan, careServices, websiteServices } from '../data/site'
+const crumbs = [{ name: 'Pricing', href: '/pricing/' }]
+const schema = [{ '@type': 'Service', name: plan.name, description: `${plan.summary} ${plan.pricePerPeriod} per business.`, offers: planOffer(Astro.site), areaServed: { '@type': 'Country', name: 'Singapore' } }]
+---
+<Base title="Pricing: S$250/month for your website and dashboard" description="Webvora Complete costs S$250/month per business: a professionally designed website, hosting, maintenance and your own business management dashboard." breadcrumbs={crumbs} schema={schema}>
+  <PageHero eyebrow="Website and dashboard pricing" eyebrowInH1 crumbs={crumbs} title={`${plan.pricePerPeriod}. <span class="serif-em text-brand">Everything in one plan.</span>`}
+    lead="One straightforward monthly plan per business. Your website, hosting, maintenance and a full business dashboard, without add-ons to compare." />
+  <section class="container-wv py-16 sm:py-24" aria-labelledby="plan-h"><h2 id="plan-h" class="sr-only">The {plan.name} plan</h2><PricingCard /></section>
+
+  <section class="container-wv pb-20 sm:pb-28" aria-labelledby="bd-h">
+    <h2 id="bd-h" class="h2" data-reveal>What’s included, in detail</h2>
+    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+      <div class="card p-7" data-reveal><h3 class="flex items-center gap-2 text-lg font-bold"><Icon name="globe" class="text-brand" />Professional website</h3>
+        <ul class="mt-5 space-y-2.5 text-[0.95rem]">{websiteServices.map((s) => <li class="flex gap-2.5"><Icon name="check" size={18} class="mt-0.5 shrink-0 text-ok" stroke={2.2} />{s.title}</li>)}</ul></div>
+      <div class="card p-7" data-reveal style="--d:80ms"><h3 class="flex items-center gap-2 text-lg font-bold"><Icon name="wrench" class="text-brand" />Hosting and maintenance</h3>
+        <ul class="mt-5 space-y-2.5 text-[0.95rem]">{careServices.map((s) => <li class="flex gap-2.5"><Icon name="check" size={18} class="mt-0.5 shrink-0 text-ok" stroke={2.2} />{s}</li>)}</ul>
+        <p class="mt-5 text-sm text-muted">What’s covered by ongoing changes is agreed with you upfront. We don’t promise unlimited changes or support.</p></div>
+      <div class="card p-7" data-reveal style="--d:160ms"><h3 class="flex items-center gap-2 text-lg font-bold"><Icon name="layout" class="text-brand" />Business dashboard</h3>
+        <ul class="mt-5 space-y-3 text-[0.95rem]">{features.map((f) => <li class="flex flex-wrap items-center justify-between gap-2"><a class="hover:text-brand" href={`/business-platform/${f.slug}/`}>{f.name}</a><StatusBadge status={f.status} /></li>)}</ul></div>
+    </div>
+    <div class="mt-5 grid gap-5 lg:grid-cols-2">
+      <div class="rounded-3xl bg-sand p-7" data-reveal><h3 class="font-bold">Not included</h3>
+        <p class="mt-2 text-muted">Email or SMS sending services, WhatsApp Business messaging, online payment processing, domain registration fees and paid advertising. We’ll explain any of these if you need them.</p></div>
+      <div class="rounded-3xl bg-brand-50 p-7" data-reveal><h3 class="font-bold">SEO services</h3>
+        <p class="mt-2 text-muted">SEO foundations are built into every website. Ongoing SEO work is a separate service, scoped and quoted after a consultation. <a href="/seo-services/" class="font-semibold text-brand underline underline-offset-4">About SEO services</a></p></div>
+    </div>
+  </section>
+  <section class="bg-white py-20 sm:py-28" aria-labelledby="pq-h">
+    <div class="container-wv grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div><h2 id="pq-h" class="h2" data-reveal>Pricing questions</h2><p class="mt-4 text-muted" data-reveal>Anything else? <a href="/contact/" class="font-semibold text-brand underline underline-offset-4">Ask us</a>. Comparing quotes? Read <a href="/guides/website-cost-singapore/" class="font-semibold text-brand underline underline-offset-4">how much a business website costs in Singapore</a>.</p></div>
+      <FaqList limit={4} />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

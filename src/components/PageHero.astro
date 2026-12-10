@@ -1,0 +1,38 @@
+---
+interface Props {
+  eyebrow: string; title: string; lead: string; crumbs?: { name: string; href: string }[]
+  /** Put the eyebrow inside the <h1> (same look), so the heading names the service as well as the headline. */
+  eyebrowInH1?: boolean
+}
+const { eyebrow, title, lead, crumbs = [], eyebrowInH1 = false } = Astro.props
+---
+<section class="grain relative overflow-hidden border-b border-line">
+  <div aria-hidden="true" class="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-brand/10 blur-3xl"></div>
+  <div class="container-wv relative pt-14 pb-16 sm:pt-20 sm:pb-20">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a class="hover:text-ink" href="/">Home</a></li>
+          {crumbs.map((c, i) => (
+            <li class="flex items-center gap-2"><span aria-hidden="true">/</span>
+              {i === crumbs.length - 1 ? <span aria-current="page" class="text-ink">{c.name}</span> : <a class="hover:text-ink" href={c.href}>{c.name}</a>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    {eyebrowInH1 ? (
+      <h1>
+        <span class="eyebrow block" data-reveal>{eyebrow}</span>
+        <span class="display mt-4 block max-w-4xl" data-reveal style="--d:80ms"><span class="sr-only">: </span><Fragment set:html={title} /></span>
+      </h1>
+    ) : (
+      <>
+        <p class="eyebrow" data-reveal>{eyebrow}</p>
+        <h1 class="display mt-4 max-w-4xl" data-reveal style="--d:80ms" set:html={title} />
+      </>
+    )}
+    <p class="lead mt-6 max-w-2xl" data-reveal style="--d:160ms">{lead}</p>
+    <slot />
+  </div>
+</section>

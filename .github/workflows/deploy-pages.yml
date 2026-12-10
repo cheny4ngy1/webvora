@@ -1,0 +1,87 @@
+# Builds, tests and deploys the Webvora website to GitHub Pages.
+#
+# One-time set-up (repository Settings):
+#   Pages > Build and deployment > Source: "GitHub Actions".
+# Optional: Settings > Secrets and variables > Actions > Variables > SITE_URL, to override the public address
+# (normally not needed: it is read from the Pages settings, including a custom domain once you add one).
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; don't cancel a deployment that has already started.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  NODE_VERSION: '24'
+
+jobs:
+  test:
+    name: Type-check, build and run browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # The tests check canonical URLs against a stand-in domain; nothing is sent to it.
+      - run: npm run build
+        env:
+          SITE_URL: https://www.example.com
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+
+  build:
+    name: Build for GitHub Pages
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v5
+      # base_url is https://<user>.github.io/<repo> for a project site, or your custom domain once configured.
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
+      - name: Check links, assets and SEO URLs under the Pages address
+        run: node scripts/check-pages.mjs "${{ vars.SITE_URL || steps.pages.outputs.base_url }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

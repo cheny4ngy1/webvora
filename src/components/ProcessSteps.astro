@@ -1,0 +1,12 @@
+---
+import { process } from '../data/site'
+---
+<ol class="grid gap-4 md:grid-cols-5">
+  {process.map((p, i) => (
+    <li class="relative rounded-3xl border border-line bg-white p-6" data-reveal style={`--d:${i * 80}ms`}>
+      <span class="font-serif text-4xl text-brand italic">{p.step}</span>
+      <h3 class="mt-4 text-lg font-bold">{p.title}</h3>
+      <p class="mt-2 text-[0.93rem] leading-relaxed text-muted">{p.text}</p>
+    </li>
+  ))}
+</ol>

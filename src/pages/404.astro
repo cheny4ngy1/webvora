@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+const links = [['Home', '/'], ['Website design', '/website-design/'], ['Business platform', '/business-platform/'], ['Pricing', '/pricing/'], ['Contact', '/contact/']]
+---
+<Base title="Page not found" description="The page you were looking for doesn’t exist. Find your way back to Webvora’s website design and business platform pages." noindex>
+  <section class="grain relative overflow-hidden">
+    <div class="container-wv flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">
+      <p class="font-serif text-[7rem] leading-none text-brand italic sm:text-[10rem]">404</p>
+      <h1 class="mt-4 text-3xl font-bold sm:text-4xl">This page has moved, or never existed.</h1>
+      <p class="lead mt-4 max-w-lg">Let’s get you back on track.</p>
+      <ul class="mt-10 flex flex-wrap justify-center gap-3">
+        {links.map(([l, h], i) => <li><a href={h} class={i === 0 ? 'btn-primary' : 'btn-ghost'}>{l}{i === 0 && <Icon name="arrow" size={18} />}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

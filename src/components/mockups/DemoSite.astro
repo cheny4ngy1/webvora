@@ -1,0 +1,64 @@
+---
+/**
+ * Homepage mock-ups of the three FICTIONAL portfolio businesses, drawn at 1280px (desktop) or
+ * 390px (mobile) and scaled to fit. Every one carries a visible "Demo" marker in its browser bar.
+ */
+import { Image } from 'astro:assets'
+import floor from '../../assets/renders/floor.jpg'
+import physio from '../../assets/renders/physio.jpg'
+import cleaning from '../../assets/renders/cleaning.jpg'
+import type { Demo } from '../../data/portfolio'
+
+interface Props { demo: Demo; device?: 'desktop' | 'mobile' }
+const { demo, device = 'desktop' } = Astro.props
+const img = { 'timberlane-flooring': floor, 'kinetiq-physio': physio, 'neatly-cleaning': cleaning }[demo.slug]!
+const [dark, accent, light] = demo.palette
+const copy = {
+  'timberlane-flooring': { h: 'Floors that make the whole home feel finished.', p: 'Vinyl, SPC and engineered timber flooring, measured, supplied and installed across Singapore.', cta: 'Request a free site visit', short: 'Free site visit', nav: ['Flooring', 'Process', 'Projects', 'Contact'], chips: ['Vinyl', 'SPC', 'Engineered timber'] },
+  'kinetiq-physio': { h: 'Move better. Recover with a plan.', p: 'One-to-one physiotherapy for back pain, sports injuries and post-surgery rehabilitation.', cta: 'Book a first assessment', short: 'Book now', nav: ['Conditions', 'First visit', 'Team', 'Book'], chips: ['Back pain', 'Sports injuries', 'Rehab'] },
+  'neatly-cleaning': { h: 'A cleaner home, without the weekend chores.', p: 'Home, move-in/move-out and office cleaning by a vetted, insured team.', cta: 'Get a quote in 2 minutes', short: 'Get a quote', nav: ['Home', 'Move-in/out', 'Office', 'Quote'], chips: ['Homes', 'Offices', 'Move-in/out'] },
+}[demo.slug]!
+const W = device === 'desktop' ? 1280 : 390
+---
+<div class="overflow-hidden bg-white ring-1 ring-black/10" style={`width:${W}px;border-radius:${device === 'desktop' ? 16 : 38}px;font-family:var(--font-sans)`} aria-hidden="true">
+  {device === 'desktop' ? (
+    <div class="flex h-10 items-center gap-2 border-b border-black/5 bg-[#f4f4f6] px-4">
+      <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span><span class="h-3 w-3 rounded-full bg-[#febc2e]"></span><span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+      <div class="mx-auto flex h-6 w-[460px] items-center justify-center rounded-md bg-white text-[11px] text-slate-500">Demonstration website · fictional business</div>
+    </div>
+  ) : (
+    <div class="flex h-9 items-center justify-center bg-white text-[11px] font-semibold text-slate-400">Demo · fictional business</div>
+  )}
+  <div style={`background:${light};color:${dark}`}>
+    <div class:list={['flex items-center justify-between', device === 'desktop' ? 'px-14 py-5' : 'px-5 py-4']}>
+      <span class="text-[17px] font-extrabold tracking-tight">{demo.name}</span>
+      {device === 'desktop'
+        ? <span class="flex items-center gap-7 text-[13px] font-semibold opacity-80">{copy.nav.map((n) => <span>{n}</span>)}<span class="rounded-full px-4 py-2 text-white" style={`background:${dark}`}>{copy.short}</span></span>
+        : <span class="grid h-9 w-9 place-items-center rounded-full" style={`background:${dark}`}><span class="block h-0.5 w-4 bg-white shadow-[0_5px_0_white,0_-5px_0_white]"></span></span>}
+    </div>
+    {device === 'desktop' ? (
+      <div class="grid grid-cols-[1fr_1.05fr] items-center gap-10 px-14 pt-6 pb-14">
+        <div>
+          <p class="text-[12px] font-bold tracking-[0.18em] uppercase" style={`color:${accent}`}>{demo.industry} · {demo.area}</p>
+          <p class="mt-4 text-[50px] leading-[1.02] font-bold tracking-[-0.03em]">{copy.h}</p>
+          <p class="mt-5 max-w-[440px] text-[16px] leading-relaxed opacity-75">{copy.p}</p>
+          <div class="mt-7 flex gap-3"><span class="rounded-full px-6 py-3.5 text-[14px] font-semibold text-white" style={`background:${dark}`}>{copy.cta}</span><span class="rounded-full border px-6 py-3.5 text-[14px] font-semibold" style={`border-color:${dark}33`}>WhatsApp us</span></div>
+          <div class="mt-8 flex gap-2">{copy.chips.map((c) => <span class="rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold shadow-sm">{c}</span>)}</div>
+        </div>
+        <div class="relative">
+          <Image src={img} alt="" width={900} class="aspect-[4/3.3] w-full rounded-[22px] object-cover" />
+          <div class="absolute -bottom-6 -left-8 rounded-2xl bg-white p-4 shadow-xl"><p class="text-[11px] font-semibold text-slate-400">Requests accepted</p><p class="text-[15px] font-bold">24 hours, 7 days</p></div>
+        </div>
+      </div>
+    ) : (
+      <div class="px-5 pb-8">
+        <Image src={img} alt="" width={600} class="aspect-[4/3] w-full rounded-[20px] object-cover" />
+        <p class="mt-5 text-[11px] font-bold tracking-[0.16em] uppercase" style={`color:${accent}`}>{demo.industry}</p>
+        <p class="mt-2 text-[30px] leading-[1.05] font-bold tracking-[-0.03em]">{copy.h}</p>
+        <p class="mt-3 text-[14px] leading-relaxed opacity-75">{copy.p}</p>
+        <span class="mt-5 block rounded-full py-3.5 text-center text-[14px] font-semibold text-white" style={`background:${dark}`}>{copy.cta}</span>
+        <span class="mt-2.5 block rounded-full border py-3.5 text-center text-[14px] font-semibold" style={`border-color:${dark}33`}>WhatsApp us</span>
+      </div>
+    )}
+  </div>
+</div>

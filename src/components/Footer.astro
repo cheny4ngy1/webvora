@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro'
+import { company, features } from '../data/site'
+const year = 2026
+const cols = [
+  { title: 'Services', links: [['Website design', '/website-design/'], ['Business platform', '/business-platform/'], ['SEO services', '/seo-services/'], ['Pricing', '/pricing/']] },
+  { title: 'Platform', links: features.slice(0, 5).map((f) => [f.name, `/business-platform/${f.slug}/`]).concat([['Dashboard tour', '/dashboard-showcase/']]) },
+  { title: 'Company', links: [['About', '/about/'], ['Portfolio', '/portfolio/'], ['How it works', '/how-it-works/'], ['FAQ', '/faq/'], ['Guides', '/guides/'], ['Contact', '/contact/']] },
+]
+---
+<footer class="bg-night text-white/70">
+  <div class="container-wv grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+    <div>
+      <Logo tone="light" />
+      <p class="mt-5 max-w-xs text-[0.95rem] leading-relaxed">{company.tagline} Website design, hosting and business tools for Singapore small businesses.</p>
+      <ul class="mt-6 space-y-1.5 text-[0.93rem]">
+        <li>Based in {company.location}</li>
+        {company.email && <li><a class="hover:text-white" href={`mailto:${company.email}`}>{company.email}</a></li>}
+        {company.phone && <li><a class="hover:text-white" href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a></li>}
+        {company.uen && <li>UEN {company.uen}</li>}
+      </ul>
+    </div>
+    {cols.map((c) => (
+      <nav aria-label={c.title}>
+        <h2 class="text-sm font-semibold tracking-wide text-white">{c.title}</h2>
+        <ul class="mt-4 space-y-2.5 text-[0.93rem]">
+          {c.links.map(([label, href]) => <li><a class="transition hover:text-white" href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-wv flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {company.legalName ?? company.name}. All rights reserved.</p>
+      <ul class="flex gap-5">
+        <li><a class="hover:text-white" href="/privacy/">Privacy policy</a></li>
+        <li><a class="hover:text-white" href="/terms/">Terms of service</a></li>
+        <li><a class="hover:text-white" href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

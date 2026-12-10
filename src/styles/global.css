@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+/* Webvora design tokens. Colours, type and motion live here; components use them through Tailwind. */
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-ink: #0d1322;
+  --color-ink-2: #2b3347;
+  --color-muted: #5d6478;
+  --color-line: #e4e1d9;
+  --color-paper: #f7f5f0;
+  --color-sand: #efebe2;
+  --color-night: #0a0f1c;
+  --color-night-2: #121a2e;
+
+  --color-brand: #4338ca;
+  --color-brand-600: #3a30b3;
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #e0e3ff;
+  --color-glow: #8b9cff;
+
+  --color-ok: #0f7a55;
+  --color-ok-50: #e7f6ef;
+  --color-warn: #9a5b00;
+  --color-warn-50: #fdf3e1;
+  --color-info: #3346a8;
+  --color-info-50: #eaedfb;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-ink antialiased; font-feature-settings: "ss01", "cv11"; }
+  ::selection { background: var(--color-brand-100); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.025em; }
+  p { text-wrap: pretty; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-wv { @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8; }
+  .eyebrow { @apply text-[0.78rem] font-semibold tracking-[0.14em] text-brand uppercase; }
+  .display { @apply text-[2.6rem] leading-[1.02] font-bold sm:text-6xl lg:text-[4.6rem]; letter-spacing: -0.025em; }
+  .h2 { @apply text-3xl leading-[1.1] font-bold sm:text-[2.6rem]; }
+  .lead { @apply text-lg leading-relaxed text-muted sm:text-xl; }
+  .serif-em { @apply font-serif font-normal italic tracking-normal; }
+
+
+  .card { @apply rounded-3xl border border-line bg-white; }
+  .link-arrow { @apply inline-flex items-center gap-1.5 font-semibold text-brand underline-offset-4 hover:underline; }
+  .prose-wv { @apply max-w-3xl text-[1.02rem] leading-relaxed text-ink-2; }
+  .prose-wv h2 { @apply mt-12 mb-3 text-2xl font-bold text-ink; }
+  .prose-wv h3 { @apply mt-8 mb-2 text-lg font-bold text-ink; }
+  .prose-wv p { @apply my-4; }
+  .prose-wv ul { @apply my-4 list-disc space-y-2 pl-6; }
+  .prose-wv a { @apply font-semibold text-brand underline underline-offset-4; }
+}
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition duration-200 ease-out-soft; }
+@utility btn-primary { @apply btn bg-ink text-white shadow-[0_10px_30px_-12px_rgba(13,19,34,0.6)] hover:-translate-y-0.5 hover:bg-brand; }
+@utility btn-brand { @apply btn bg-brand text-white shadow-[0_12px_30px_-12px_rgba(67,56,202,0.7)] hover:-translate-y-0.5 hover:bg-brand-600; }
+@utility btn-ghost { @apply btn border border-ink/15 bg-white/60 text-ink backdrop-blur hover:border-ink/40 hover:bg-white; }
+@utility btn-light { @apply btn bg-white text-ink hover:-translate-y-0.5 hover:bg-brand-50; }
+
+/* Scroll reveal: elements start visible; JS adds .reveal-ready only when motion is allowed. */
+.reveal-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease-out-soft), transform 0.8s var(--ease-out-soft); transition-delay: var(--d, 0ms); }
+.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
+
+.grain { position: relative; isolation: isolate; }
+.grain::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.35;
+  background-image: radial-gradient(rgba(13, 19, 34, 0.07) 1px, transparent 1px); background-size: 22px 22px; }
