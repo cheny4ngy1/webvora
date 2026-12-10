@@ -2,6 +2,18 @@
 
 This guide connects the Webvora website, once it is live on its real domain, to Google Search Console (search visibility) and Google Analytics 4 (visitor behaviour). Nothing here has been set up yet. All steps need the domain and a Google account owned by the business.
 
+## Current status (10 December 2026)
+
+Search Console is set up for the GitHub Pages address:
+
+- **Property:** URL prefix `https://cheny4ngy1.github.io/webvora/`, owned by your Google account.
+- **Verification:** HTML tag. The token is stored as `company.googleSiteVerification` in `src/data/site.ts`, and `src/layouts/Base.astro` outputs it on every page. Don't remove it, or the property becomes unverified.
+- **Sitemap:** `https://cheny4ngy1.github.io/webvora/sitemap.xml` was submitted.
+
+A sub-path site has no `robots.txt` that Google reads (it only reads `https://cheny4ngy1.github.io/robots.txt`), so the submitted sitemap is how Google finds the pages.
+
+When you move to your own domain, follow the steps below: add a Domain property and submit the new sitemap. Google Analytics 4 (Part 2) is not set up.
+
 ## Before you start
 
 - The site is published on its final domain over HTTPS.

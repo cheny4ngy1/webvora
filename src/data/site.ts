@@ -26,6 +26,9 @@ export const company = {
   /** Endpoint that receives contact-form submissions (see README). Empty: the form never sends. */
   contactEndpoint: (import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined) || null,
   legalUpdated: '10 December 2026',
+  /** Google Search Console HTML-tag verification for https://cheny4ngy1.github.io/webvora/.
+   *  Keep it: removing the tag un-verifies the property. Null to leave the tag out. */
+  googleSiteVerification: 'hz5nv0LVcHv1KRLayx6ZfuM0j02QdntKbP7cX61woN4' as string | null,
 }
 
 /** The main package. Only the price and inclusions are confirmed. */
