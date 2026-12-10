@@ -12,7 +12,14 @@ const schema = [{ '@type': 'ContactPage', name: 'Contact Webvora' }]
 ---
 <Base title="Contact Webvora: book a free consultation" description="Book a free consultation with Webvora about a new website, the business dashboard or SEO services for your Singapore small business." breadcrumbs={crumbs} schema={schema}>
   <PageHero eyebrow="Contact" crumbs={crumbs} title={'Let’s talk about <span class="serif-em text-brand">your business.</span>'}
-    lead="Tell us a little about your business and what you need. We’ll get back to you to arrange a free, no-obligation consultation." />
+    lead="Tell us a little about your business and what you need. We’ll get back to you to arrange a free, no-obligation consultation.">
+    {(company.phone || company.whatsapp) && (
+      <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--d:220ms">
+        {company.phone && <a href={`tel:${company.phone.replace(/\s/g, '')}`} class="btn-primary"><Icon name="mobile" size={18} />Call {company.phone}</a>}
+        {company.whatsapp && <a href={`https://wa.me/${company.whatsapp}`} data-wa-open rel="noopener" class="btn-ghost">Message us on WhatsApp</a>}
+      </div>
+    )}
+  </PageHero>
   <section class="container-wv grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.35fr_0.65fr]">
     <div class="card p-6 sm:p-10">
       <form id="contact-form" novalidate aria-labelledby="form-h" data-endpoint={company.contactEndpoint ?? ''}>

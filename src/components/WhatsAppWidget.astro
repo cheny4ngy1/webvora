@@ -1,0 +1,157 @@
+---
+/**
+ * Floating WhatsApp enquiry widget, shown on every page when company.whatsapp is set.
+ * The visitor fills in a short form; "Send via WhatsApp" opens a chat with Webvora (wa.me) with their details
+ * already typed in. Nothing is sent from the website: the visitor still has to press Send inside WhatsApp.
+ * Any element with [data-wa-open] elsewhere on the page also opens the panel.
+ */
+import { company } from '../data/site'
+const number = company.whatsapp
+const services = ['Website design', 'Business dashboard', 'SEO services', 'Webvora Complete (S$250/month)', 'Something else']
+const field = 'mt-1 w-full rounded-xl border border-ink/15 bg-white px-3 py-2 text-[0.93rem] text-ink shadow-[0_1px_0_rgba(13,19,34,0.03)] transition outline-none placeholder:text-muted/70 focus:border-[#128c7e] focus:ring-3 focus:ring-[#25d366]/25 aria-[invalid=true]:border-[#c0392b]'
+const label = 'block text-[0.8rem] font-semibold text-ink-2'
+const err = 'mt-1 hidden text-[0.78rem] font-medium text-[#b42318]'
+/** WhatsApp glyph (Simple Icons, CC0). */
+const glyph = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
+---
+{number && (
+  <div id="wa-widget" data-number={number}>
+    <section id="wa-panel" role="dialog" aria-modal="false" aria-labelledby="wa-title" aria-describedby="wa-desc" hidden
+      class="fixed inset-x-3 bottom-[5.5rem] z-[70] flex max-h-[calc(100dvh-7rem)] flex-col overflow-hidden rounded-[1.6rem] bg-white shadow-[0_30px_80px_-20px_rgba(13,19,34,0.45),0_0_0_1px_rgba(13,19,34,0.06)] sm:inset-x-auto sm:right-6 sm:bottom-[6.25rem] sm:max-h-[min(38rem,calc(100dvh-12rem))] sm:w-[25rem]">
+      <header class="relative flex shrink-0 items-center gap-3 bg-[#075e54] px-5 py-3.5 text-white">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-[#075e54]" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 64 64"><path d="M14 19 L25 46 L32 29" fill="none" stroke="#0d1322" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M32 29 L39 46 L50 19" fill="none" stroke="#4338ca" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+        <div class="min-w-0">
+          <h2 id="wa-title" class="text-[1.02rem] leading-tight font-bold">Webvora on WhatsApp</h2>
+          <p class="text-[0.8rem] text-white/75">Send us your enquiry on WhatsApp</p>
+        </div>
+        <button type="button" id="wa-close" class="ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/85 transition hover:bg-white/15 hover:text-white" aria-label="Close WhatsApp enquiry">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+
+      <div class="overflow-y-auto overscroll-contain bg-[#efeae2] px-3.5 pt-3.5 pb-4 [background-image:radial-gradient(rgba(7,94,84,0.07)_1px,transparent_1px)] [background-size:18px_18px]">
+        <p id="wa-desc" class="relative max-w-[90%] rounded-2xl rounded-tl-md bg-white px-3.5 py-2.5 text-[0.88rem] leading-relaxed text-ink-2 shadow-sm">
+          Hi! Tell us what you need and we’ll open WhatsApp with your message ready to send to <span class="font-semibold whitespace-nowrap text-ink">{company.phone}</span>.
+        </p>
+
+        <form id="wa-form" novalidate class="mt-3 space-y-2.5 rounded-2xl bg-white p-3.5 shadow-sm">
+          <div>
+            <label for="wa-name" class={label}>Full name</label>
+            <input id="wa-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="wa-e-name" class={field} />
+            <p id="wa-e-name" class={err}></p>
+          </div>
+          <div class="grid gap-2.5 min-[420px]:grid-cols-2">
+            <div>
+              <label for="wa-business" class={label}>Your business <span class="font-normal text-muted">(optional)</span></label>
+              <input id="wa-business" name="business" autocomplete="organization" maxlength="120" class={field} />
+            </div>
+            <div>
+              <label for="wa-phone" class={label}>Phone number <span class="font-normal text-muted">(optional)</span></label>
+              <input id="wa-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="wa-e-phone" placeholder="+65 9123 4567" class={field} />
+              <p id="wa-e-phone" class={err}></p>
+            </div>
+          </div>
+          <div>
+            <label for="wa-service" class={label}>Service you’re interested in</label>
+            <select id="wa-service" name="service" required aria-describedby="wa-e-service" class={field}>
+              <option value="">Choose a service</option>
+              {services.map((s) => <option>{s}</option>)}
+            </select>
+            <p id="wa-e-service" class={err}></p>
+          </div>
+          <div>
+            <label for="wa-message" class={label}>Your message</label>
+            <textarea id="wa-message" name="message" rows="3" required maxlength="1000" aria-describedby="wa-e-message" placeholder="For example: I run a cleaning business and need a new website with quote requests." class={`${field} resize-none`}></textarea>
+            <p id="wa-e-message" class={err}></p>
+          </div>
+          <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-[0.95rem] font-bold text-[#06291f] shadow-[0_10px_24px_-10px_rgba(37,211,102,0.9)] transition hover:-translate-y-0.5 hover:bg-[#1ebe5b] focus-visible:outline-[#075e54]">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={glyph} /></svg>
+            Send via WhatsApp
+          </button>
+          <p class="text-center text-[0.74rem] leading-snug text-muted">Opens WhatsApp with your message ready. Nothing is sent until you press Send there.</p>
+        </form>
+      </div>
+    </section>
+
+    <button type="button" id="wa-launch" aria-expanded="false" aria-controls="wa-panel" aria-label="Chat with Webvora on WhatsApp"
+      class="group fixed right-4 bottom-4 z-[70] grid h-14 w-14 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_14px_30px_-10px_rgba(7,94,84,0.75),0_0_0_4px_rgba(255,255,255,0.9)] transition duration-300 ease-out-soft hover:scale-105 hover:bg-[#1ebe5b] focus-visible:outline-offset-4 sm:right-6 sm:bottom-6 sm:h-[3.75rem] sm:w-[3.75rem]">
+      <svg class="wa-icon-open h-7 w-7 transition duration-300 group-aria-expanded:scale-50 group-aria-expanded:opacity-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={glyph} /></svg>
+      <svg class="absolute h-6 w-6 scale-50 opacity-0 transition duration-300 group-aria-expanded:scale-100 group-aria-expanded:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      <span class="pointer-events-none absolute right-[calc(100%+0.75rem)] hidden rounded-full bg-ink px-3.5 py-2 text-[0.8rem] font-semibold whitespace-nowrap text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-aria-expanded:!opacity-0 sm:block" aria-hidden="true">Chat on WhatsApp</span>
+    </button>
+  </div>
+)}
+
+<style>
+  #wa-panel:not([hidden]) { animation: wa-in 0.28s var(--ease-out-soft) both; transform-origin: bottom right; }
+  @keyframes wa-in { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+  @media (prefers-reduced-motion: reduce) { #wa-panel:not([hidden]) { animation: none; } }
+</style>
+
+<script>
+  import { buildWhatsAppMessage, validateWhatsAppEnquiry, whatsappUrl, type WhatsAppEnquiry } from '../lib/whatsapp'
+
+  const root = document.getElementById('wa-widget')
+  if (root) {
+    const number = root.dataset.number!
+    const panel = document.getElementById('wa-panel')!
+    const launch = document.getElementById('wa-launch') as HTMLButtonElement
+    const form = document.getElementById('wa-form') as HTMLFormElement
+    let opener: HTMLElement | null = null
+
+    const open = (from?: HTMLElement | null) => {
+      opener = from ?? launch
+      panel.hidden = false
+      launch.setAttribute('aria-expanded', 'true')
+      ;(form.elements.namedItem('name') as HTMLInputElement).focus({ preventScroll: true })
+    }
+    const close = () => {
+      if (panel.hidden) return
+      panel.hidden = true
+      launch.setAttribute('aria-expanded', 'false')
+      ;(opener ?? launch).focus({ preventScroll: true })
+    }
+
+    launch.addEventListener('click', () => (panel.hidden ? open(launch) : close()))
+    document.getElementById('wa-close')!.addEventListener('click', close)
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close() })
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as Element).closest<HTMLElement>('[data-wa-open]')
+      if (trigger) { e.preventDefault(); open(trigger) }
+    })
+
+    const fields = ['name', 'phone', 'service', 'message'] as const
+    const read = (): WhatsAppEnquiry => {
+      const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value
+      return { name: v('name'), business: v('business'), phone: v('phone'), service: v('service'), message: v('message') }
+    }
+    const show = (errors: Partial<Record<string, string>>) => {
+      for (const f of fields) {
+        const input = form.elements.namedItem(f) as HTMLInputElement
+        const p = document.getElementById(`wa-e-${f}`)!
+        p.textContent = errors[f] ?? ''
+        p.classList.toggle('hidden', !errors[f])
+        if (errors[f]) input.setAttribute('aria-invalid', 'true')
+        else input.removeAttribute('aria-invalid')
+      }
+    }
+    form.addEventListener('input', (e) => {
+      const n = (e.target as HTMLInputElement).name
+      if ((form.elements.namedItem(n) as HTMLElement | null)?.getAttribute('aria-invalid')) show(validateWhatsAppEnquiry(read()))
+    })
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      const data = read()
+      const errors = validateWhatsAppEnquiry(data)
+      show(errors)
+      const first = fields.find((f) => errors[f])
+      if (first) { (form.elements.namedItem(first) as HTMLElement).focus(); return }
+      const url = whatsappUrl(number, buildWhatsAppMessage(data))
+      // Open WhatsApp (app on phones, WhatsApp Web on computers). The visitor still presses Send there.
+      const win = window.open(url, '_blank', 'noopener')
+      if (!win) window.location.href = url
+    })
+  }
+</script>

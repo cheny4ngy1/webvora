@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro'
-import { plan } from '../data/site'
+import { company, plan } from '../data/site'
 interface Props { title?: string; text?: string }
 const { title = 'Ready to give your business a better online home?', text = `Start with a free consultation. We’ll look at your business, explain what ${plan.name} includes and answer your questions.` } = Astro.props
 ---
@@ -15,6 +15,7 @@ const { title = 'Ready to give your business a better online home?', text = `Sta
         <a href="/contact/" class="btn-light">Book a free consultation <Icon name="arrow" size={18} /></a>
         <a href="/pricing/" class="btn border border-white/25 text-white hover:bg-white/10">See pricing</a>
       </div>
+      {company.phone && <p class="mt-6 text-white/70">Prefer to talk? Call <a href={`tel:${company.phone.replace(/\s/g, '')}`} class="font-semibold whitespace-nowrap text-white underline underline-offset-4 hover:text-glow">{company.phone}</a></p>}
     </div>
   </div>
 </section>

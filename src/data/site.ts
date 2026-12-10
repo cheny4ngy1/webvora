@@ -4,8 +4,8 @@
  *
  * Values set to null are not shown on the website. Fill them in when they are confirmed
  * (see README, "Editing business information"). Nothing here is invented: unknown details
- * (contact email, phone, WhatsApp, company registration, setup fees, contract length,
- * refund policy) stay null until you provide them.
+ * (contact email, company registration, setup fees, contract length, refund policy) stay null
+ * until you provide them. The phone and WhatsApp number were confirmed by the owner.
  */
 
 export const company = {
@@ -16,9 +16,9 @@ export const company = {
   location: 'Singapore',
   /** Shown on the Contact page and in the footer when set. */
   email: null as string | null,
-  phone: null as string | null,
+  phone: '+65 8710 5666' as string | null,
   /** Digits only with country code, e.g. '6591234567'. Enables "Chat on WhatsApp" links. */
-  whatsapp: null as string | null,
+  whatsapp: '6587105666' as string | null,
   /** Company registration (UEN), shown in the footer and legal pages when set. */
   uen: null as string | null,
   /** Registered business name for the legal pages, e.g. 'Webvora Pte. Ltd.'. */
