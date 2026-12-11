@@ -59,7 +59,7 @@ export const guides: Guide[] = [
     title: 'How much does a business website cost in Singapore?',
     short: 'What you actually pay for, how one-off and monthly pricing compare, and the questions to ask before you sign.',
     description: 'What a small business website in Singapore really costs: design, hosting, domain, maintenance and changes, one-off vs monthly pricing, and questions to ask.',
-    published: '2026-12-10', updated: '2026-12-11', readingMinutes: 8,
+    published: '2026-12-10', updated: '2026-12-11', readingMinutes: 9,
   },
   {
     slug: 'small-business-website-checklist',

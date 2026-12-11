@@ -53,6 +53,8 @@ Priority weighs relevance to Webvora against a realistic chance for a new domain
 | google business profile singapore | Informational | Owners | `/seo-services/` (Google Business Profile section) | Autocomplete. Possible future guide (see below) | Low | AC; medium |
 | website design and seo | Informational | Owners | `/guides/website-design-and-seo/` | Fit | Medium | Fit; medium |
 | what should a small business website include | Informational | Owners | `/guides/small-business-website-checklist/` | Fit | Medium | Fit; medium |
+| website agency vs subscription / one-off vs monthly website | Comparison | Owners choosing a model | `/guides/website-cost-singapore/` (three-year comparison) | Purchase-stage comparison. Covered inside the cost guide, not a separate page, to avoid duplicating the pricing-models section | Medium | Fit + SERP; low to medium |
+| booking app vs crm / business software for SMEs singapore | Comparison | Owners choosing tools | `/business-platform/` ("Booking app, CRM or Webvora?") | Explains which kind of tool suits which business | Medium | Fit + SERP (Capterra SG); medium |
 | monthly website plan / website subscription singapore | Commercial | Owners who prefer monthly payments | `/pricing/` | SERP shows several monthly-plan competitors. Autocomplete returned nothing | Low | SERP; low |
 
 ### Observations from autocomplete (not volumes)
@@ -69,7 +71,7 @@ There is one primary intent per page. Supporting terms belong on the same page a
 |---|---|---|
 | `/` | Webvora brand; website design and business software for Singapore SMEs | website and business tools, one platform, S$250/month |
 | `/website-design/` | website design Singapore for small businesses and SMEs | small business website design, SME website design, mobile-first, website maintenance, builder vs designer, industries overview |
-| `/business-platform/` | business management software for Singapore SMEs | small business dashboard, enquiries, bookings, customers, reviews |
+| `/business-platform/` | business management software for Singapore SMEs | small business dashboard, enquiries, bookings, customers, reviews, booking app vs CRM comparison |
 | `/business-platform/business-overview/` | small business dashboard | daily overview |
 | `/business-platform/customer-management/` | customer management software for small businesses | customer records |
 | `/business-platform/enquiry-management/` | enquiry and lead management for website enquiries | lead tracking |
@@ -86,7 +88,7 @@ There is one primary intent per page. Supporting terms belong on the same page a
 | `/how-it-works/` | website design process | consultation to launch |
 | `/portfolio/` and three demos | website design examples (demonstrations) | industry examples; **must stay labelled fictional** |
 | `/about/`, `/faq/`, `/contact/` | brand | brand |
-| `/guides/website-cost-singapore/` | how much does a website cost in Singapore | design cost, development cost, monthly vs one-off, PSG grant |
+| `/guides/website-cost-singapore/` | how much does a website cost in Singapore | design cost, development cost, monthly vs one-off, agency vs subscription (three-year comparison), PSG grant |
 | `/guides/small-business-website-checklist/` | what should a small business website include | checklist, PDPA basics |
 | `/guides/website-design-and-seo/` | website design and SEO | local SEO basics |
 | `/guides/website-booking-enquiry-system/` (new, 11 Dec) | website with booking system; online booking and enquiry systems | booking system cost, enquiry form, instant booking vs request, PDPA |

@@ -1,7 +1,8 @@
 import { PAGES, expect, test } from './fixtures'
 
-/** External links we've checked by hand: official sources only. */
-const EXTERNAL = new Set(['https://www.pdpc.gov.sg', 'https://grants.gobusiness.gov.sg/support/productivity-solutions-grant'])
+/** External links we've checked by hand: official sources, and sources cited in guides. */
+const EXTERNAL = new Set(['https://www.pdpc.gov.sg', 'https://grants.gobusiness.gov.sg/support/productivity-solutions-grant',
+  'https://www.digitalmarketingagency.sg/websites', 'https://www.creativeans.com/resources/web-design-singapore-real-costs-pricing-guide'])
 
 test('every internal link and asset resolves', async ({ page, request }) => {
   test.skip(test.info().project.name !== 'desktop', 'once is enough')

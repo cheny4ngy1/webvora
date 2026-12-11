@@ -165,3 +165,76 @@ These were verified from official pages on 11 December 2026. The guides tell rea
 - Be honest where competitors are vague: one published price, and a clear statement of what isn't included (messaging providers, payments).
 - Win specific searches with useful guides, rather than head terms against long-established agencies.
 - Build trust signals only from real things: real projects, real reviews and accurate directory profiles.
+
+## Update, 11 December 2026 (second pass): more competitors
+
+These were checked by reading each provider's own page, or a directory profile where stated, on 11 December 2026. Prices are quoted only where they are publicly displayed, and may have changed since. No rankings or traffic are known for any of them.
+
+### 8. Page One Singapore (from its DesignRush profile)
+
+- **Offer:** an introductory plan at S$20/month, with no setup fee and no contract. It covers a website on your own domain or an SEO landing page, hosting, SSL, a WhatsApp button, Google Business Profile and Search Console set-up, structured data and monthly articles. Extra "SEO Boosts" cost S$10 each.
+- **Positioning:** AI-run SEO at a very low price, for new and small businesses. It says it doesn't promise rankings.
+- **Gap for Webvora:** no enquiry or booking management. Webvora shouldn't compete on price; it competes on the dashboard and hands-on design.
+- **Source:** <https://www.designrush.com/agency/profile/page-one-singapore>. The company's own site was not read.
+
+### 9. Incentro: Website Go-Subscription
+
+- **Offer:** a subscription website with monthly maintenance (updates, content management, backups, security patches), and optional add-ons such as a blog or CRM integration. **Price not shown.**
+- **Positioning:** an enterprise IT consultancy (a monday.com and Google Cloud partner) aiming at SMEs that have no web team.
+- **Gap:** no published price, and no built-in business tools. Webvora's published S$250/month and the included dashboard are clearer.
+- **Source:** <https://www.incentro.com/en-SG/services/subscription-based-website-building>
+
+### 10. Creativeans: web design cost guide
+
+- **What it is:** a brand and design consultancy with offices in Singapore, Milan and Jakarta. Its cost guide ranks for cost intent.
+- **Market ranges quoted in the guide:**
+  - template site S$1,000 to S$5,000;
+  - business site S$4,000 to S$12,000;
+  - maintenance plans S$150 to S$550 a month.
+- **Its own prices:** design from S$5,000; design and development from S$10,000.
+- **Strength:** a long, structured guide with a table of contents, a freelancer versus agency section, a grants section and an FAQ.
+- **Gap:** it's aimed at brand-led projects, not small service businesses that need enquiry handling.
+- **Note:** the page's dates are inconsistent (the URL says 2025, the title 2026, and the byline a date later than the day it was read).
+- **Source:** <https://www.creativeans.com/resources/web-design-singapore-real-costs-pricing-guide>
+
+### 11. D'Marketing Agency: published packages (adds detail to item 5)
+
+- **One-off packages:**
+  - Lite $699 (3 pages);
+  - Bronze $1,199 (up to 5 pages; hosting free for the first year, then $300 a year);
+  - Silver $1,998 (up to 10 pages);
+  - Gold $2,999 (up to 15 pages).
+- **Maintenance:** from $100 a month for 4, 8 or 12 hours of work.
+- **Strengths:**
+  - a portfolio organised by industry, including cleaning, car workshops, clinics and contractors;
+  - cost guides;
+  - "Book a call" and WhatsApp calls to action.
+- **Gap:** "booking" means a discovery call. There's no client dashboard for enquiries.
+- **Source:** <https://www.digitalmarketingagency.sg/websites>. The three-year comparison in `/guides/website-cost-singapore/` cites these prices.
+
+### 12. MyRepublic SME Web Services (adds detail to item 1)
+
+- **Offer:** Starter (up to 5 pages), Growth (up to 10 pages) and Premium (e-commerce) tiers. One "Starting from $68.00/mth" label is shown, without saying which tier it applies to.
+- **Trust signals:** ISO 27001 and CSA Cyber Trust badges.
+- **Gaps:** no industry pages, no guides and no booking features.
+- **Source:** <https://myrepublic.net/sg/business/sme-web-services/>
+
+### 13. Business software: booking apps and SME CRMs
+
+- **Booking apps:** SimplyBook.me, Setmore and similar tools dominate "online booking system" searches through Capterra and GetApp Singapore listings. They're strong for instant booking, but they sit beside a website rather than replacing it.
+- **SME CRMs:** Info-Tech promotes a CRM for Singapore SMEs. Its page returned 403 to automated reading, so only search-result text was seen.
+- **ERP:** Sage 300 and other ERPs serve finance and invoicing, not enquiries or bookings.
+- **Gap for Webvora:** none of these builds and maintains the website itself. Webvora should not claim instant booking, invoicing or payments, which it doesn't offer.
+- **Sources:**
+  - <https://www.capterra.com.sg/directory/30532/business-management/software>
+  - <https://www.getapp.sg/directory/83/reservation-online-booking/software>
+  - <https://www.sage.com/en-sg/solutions/business-management-solutions/sage-300>
+
+### Summary: 13 competitors and competitor types reviewed
+
+| Type | Examples | What they win on | Where Webvora differs |
+|---|---|---|---|
+| Very low-cost monthly | Page One (S$20/mo), Vodien builder (from S$14.38/mo as listed) | Price | Webvora doesn't compete on price; it competes on design and the dashboard |
+| Mid-price monthly or telco | MyRepublic (from $68/mth), Exabytes, Incentro | Bundles and brand trust | A single published price, plus the dashboard |
+| One-off agencies | D'Marketing, Verz, WebSEO.sg, MediaPlus, OOm, Creativeans | Portfolios, reviews, content depth, long-established domains | The ongoing service and the enquiry and booking system |
+| Booking or CRM software | SimplyBook.me, Setmore, Info-Tech CRM | Specialist features | The website and business tools built together |

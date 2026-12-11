@@ -81,3 +81,26 @@ See `local-seo-and-authority.md`. Nothing external was created or sent. Items th
 - **After 30 days:** Search Console, Performance. Check queries and impressions for the new guides, and compare them with the keyword map.
 - **Monthly:** GA4 `generate_lead` events, the source of enquiries, and the template in `monthly-seo-report-template.md`.
 - **At 60 to 90 days:** if an industry section earns impressions, consider giving it its own page, but only with real content or a real project.
+
+## Update, 11 December 2026 (competitive strategy pass)
+
+The full plan is in `competitive-ranking-strategy.md`. The tracking sheet is `seo-monitoring.csv`.
+
+**Research:**
+
+- Six more competitors and competitor types were reviewed from their own pages, bringing the total to 13:
+  - Page One Singapore, Incentro and Creativeans;
+  - D'Marketing package detail and MyRepublic tier detail;
+  - booking and CRM software.
+- Prices are recorded only where shown. Sources are in `competitor-analysis.md`.
+- Google Trends wasn't used, because these phrases are too specific for useful data.
+
+**Pages:**
+
+- `/guides/website-cost-singapore/` has a new "Comparing the cost over three years" section. It uses prices published by one Singapore agency, a maintenance range from a published guide, and Webvora's S$250/month (S$9,000 over three years). It states openly that a one-off package is usually cheaper on cash alone.
+- `/business-platform/` has a new "Booking app, CRM or Webvora?" comparison. It says Webvora doesn't offer instant self-booking, invoicing or online payments.
+- Comparison keywords were added to the keyword map. No new standalone pages were created, because each candidate topic was already covered by an existing page.
+
+**Search Console:** the Performance report still reads "Processing data, please check again in a day or so". There are no queries, impressions, clicks or positions yet. Indexing was requested once for the updated cost guide, which hadn't been requested before. No other page was requested again.
+
+**Tests:** the build passes, with 111 tests passed and 5 skipped. Live checks were done after the deploy (see the final report in the chat).
