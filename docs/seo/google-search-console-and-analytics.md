@@ -17,6 +17,7 @@ Google Analytics 4 is set up too:
 - **Account and property:** account "Webvora", property "Webvora website" (Singapore time, SGD). There is one web stream for `https://cheny4ngy1.github.io/webvora`, with Measurement ID `G-NR6KC446E9`.
 - **Account settings:** Google's optional data-sharing settings are off. Google signals and ad personalisation are turned off in the tag.
 - **Consent:** GA loads only after a visitor clicks **Accept** in the cookie banner (`src/components/AnalyticsConsent.astro`). The choice is stored in the browser, and "Cookie settings" in the footer reopens the banner. Declining after accepting stops collection and deletes the `_ga` cookies. The Privacy policy describes this.
+- **Search Console link (11 December 2026):** GA4 is linked to the Search Console property `https://cheny4ngy1.github.io/webvora/` through the "Webvora website" web stream (stream ID 16523167360). It was verified on both sides: GA4 Admin → Product links → Search Console links lists it, and Search Console Settings → Associations shows "Google Analytics GA4, Webvora website". The link only shares reporting data. It doesn't change the Measurement ID, the consent banner, the tracking events or the Search Console verification. The Search Console reports in GA4 (Reports → Acquisition) will only show data once Search Console has some.
 - **Lead event:** the WhatsApp widget sends a `generate_lead` event (method `WhatsApp`) when someone accepted analytics and presses "Send via WhatsApp". `generate_lead` has **already been created as a GA4 key event** (Admin, then Events, then Key events), registered on 11 December 2026 with "Create with code" and no default value. It starts counting when the first enquiry from a consenting visitor arrives. No further set-up is needed.
 - **Turning it off:** to remove analytics, set `gaMeasurementId` to `null` in `src/data/site.ts`.
 
@@ -83,7 +84,7 @@ After accepting analytics, open the WhatsApp widget, fill it in and press **Send
 
 ### Link GA4 and Search Console
 
-In GA4, go to **Admin**, then **Product links**, then **Search Console links**, and link the property to `https://cheny4ngy1.github.io/webvora/`. The Search Console reports then appear under **Reports**, then **Acquisition**. See "Current status" for whether this has been done.
+In GA4, go to **Admin**, then **Product links**, then **Search Console links**, and link the property to `https://cheny4ngy1.github.io/webvora/`. The Search Console reports then appear under **Reports**, then **Acquisition**. This was done on 11 December 2026 (see "Current status"). To check it, open that page and look for the link row. To remove it, open the row and choose **Delete**.
 
 ### When you move to your own domain
 

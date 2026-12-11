@@ -106,7 +106,7 @@ The guides are linked from the home page, footer, mobile menu, the website desig
 
 - A Measurement ID, a cookie-consent decision and a privacy policy update before installing the tag.
 - Track key events: successful contact form delivery (`generate_lead`, once delivery is connected) and clicks on the consultation buttons.
-- Link GA4 to Search Console.
+- Link GA4 to Search Console. Done on 11 December 2026.
 
 ## Recommended next SEO actions
 

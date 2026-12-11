@@ -64,7 +64,7 @@ Field Core Web Vitals will only appear in Search Console once Chrome users gener
 - **GA4:**
   - the `generate_lead` key event exists;
   - the consent behaviour is unchanged and was tested live on desktop and mobile: no Google requests load before consent or after Decline;
-  - the GA4 and Search Console link has **not** been made. It's an optional product link that you can add in GA4 under Admin, then Product links.
+  - GA4 is linked to Search Console (done later on 11 December 2026; see the update below).
 
 ## 6. Local SEO and authority
 
@@ -104,3 +104,12 @@ The full plan is in `competitive-ranking-strategy.md`. The tracking sheet is `se
 **Search Console:** the Performance report still reads "Processing data, please check again in a day or so". There are no queries, impressions, clicks or positions yet. Indexing was requested once for the updated cost guide, which hadn't been requested before. No other page was requested again.
 
 **Tests:** the build passes, with 111 tests passed and 5 skipped. Live checks were done after the deploy (see the final report in the chat).
+
+## Update, 11 December 2026: GA4 and Search Console linked
+
+- **Link created:** in GA4 under Admin → Product links → Search Console links. It connects the property `https://cheny4ngy1.github.io/webvora/` (URL prefix) to the "Webvora website" web stream (stream ID 16523167360).
+- **Verified on both sides:**
+  - the GA4 links table lists it, dated 11 Dec 2026;
+  - Search Console Settings → Associations shows "Google Analytics GA4, Webvora website", with no pending requests.
+- **Unchanged:** the Measurement ID `G-NR6KC446E9`, the consent banner, the `generate_lead` key event and the Search Console HTML-tag verification.
+- **Data:** the Search Console reports in GA4 stay empty until Search Console itself has performance data, which is still "Processing data". The GA4 Home page also still showed "No data received from your website yet", even though the live tests (with consent given) sent hits that day. GA4 can take up to 24 to 48 hours to show the first data. Check Realtime or Home again after that.
